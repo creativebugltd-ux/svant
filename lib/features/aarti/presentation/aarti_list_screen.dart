@@ -1,0 +1,105 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../application/aarti_providers.dart';
+import '../domain/aarti.dart';
+
+class AartiListScreen extends ConsumerWidget {
+  const AartiListScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final listAsync = ref.watch(aartiListProvider);
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Svanta')),
+      body: listAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text('Could not load the library.\n$e',
+                textAlign: TextAlign.center),
+          ),
+        ),
+        data: (_) {
+          final results = ref.watch(filteredAartiListProvider);
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                child: TextField(
+                  onChanged: (v) =>
+                      ref.read(aartiQueryProvider.notifier).state = v,
+                  textInputAction: TextInputAction.search,
+                  decoration: const InputDecoration(
+                    hintText: 'Search aartis, deities…',
+                    prefixIcon: Icon(Icons.search),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: results.isEmpty
+                    ? Center(
+                        child: Text('No matches',
+                            style: theme.textTheme.bodyMedium),
+                      )
+                    : ListView.separated(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                        itemCount: results.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 10),
+                        itemBuilder: (context, i) => _AartiCard(aarti: results[i]),
+                      ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _AartiCard extends StatelessWidget {
+  const _AartiCard({required this.aarti});
+
+  final Aarti aarti;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.go('/aarti/${aarti.id}'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(aarti.title, style: theme.textTheme.titleLarge),
+              const SizedBox(height: 4),
+              Text(
+                aarti.firstLine,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.7)),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                aarti.deity.toUpperCase(),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontSize: 11,
+                  letterSpacing: 1.2,
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
