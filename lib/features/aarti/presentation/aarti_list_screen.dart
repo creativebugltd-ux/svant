@@ -14,7 +14,7 @@ class AartiListScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Svanta')),
+      appBar: AppBar(title: const Text('Svānt')),
       body: listAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(

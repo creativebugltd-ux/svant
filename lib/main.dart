@@ -13,18 +13,18 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
-      child: const SvantaApp(),
+      child: const SvantApp(),
     ),
   );
 }
 
-class SvantaApp extends StatelessWidget {
-  const SvantaApp({super.key});
+class SvantApp extends StatelessWidget {
+  const SvantApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Svanta',
+      title: 'Svānt',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,

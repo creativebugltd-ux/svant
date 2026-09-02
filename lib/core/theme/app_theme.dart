@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Colour and type foundations for Svanta.
+/// Colour and type foundations for Svānt.
 ///
 /// Palette is drawn from the founding brief: warm parchment grounds, warm
 /// near-black ink, a single ghee-flame gold accent, and a "pre-dawn" dark mode.
