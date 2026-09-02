@@ -1,10 +1,12 @@
-# Svanta
+# Svānt
 
 Daily practice and living tradition — a cross-platform (Flutter) app for aartis,
 stotras and mantras, the meaning behind them, and a lifestyle brand around it.
 See the founding brief for concept, monetisation and roadmap.
 
-Working name: **Svanta** (स्वान्त, "one's own inner heart"). Package id: `com.svanta.app`.
+Working name: **Svānt** (from Sanskrit स्वान्त *svānta*, "one's own inner heart";
+final schwa dropped). Package id: `com.svant.app`. The Dart package is `svant`;
+the brand is written with the macron, ASCII `svant` for identifiers.
 
 ## Structure
 
@@ -20,7 +22,8 @@ lib/
     aarti/       domain / data / application / presentation
     favorites/   locally-persisted favourites (shared_preferences)
 assets/
-  data/aartis.json   seed collection (5 aartis; grows / moves to a backend later)
+  data/aartis.json   seed collection (61 texts migrated from the legacy app;
+                     regenerate via tool/import_legacy_aartis.dart)
 ```
 
 State management: Riverpod. Navigation: go_router.

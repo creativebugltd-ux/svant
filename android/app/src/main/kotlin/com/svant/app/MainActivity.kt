@@ -1,4 +1,4 @@
-﻿package com.svanta.app
+﻿package com.svant.app
 
 import io.flutter.embedding.android.FlutterActivity
 

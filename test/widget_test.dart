@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:svanta/features/aarti/application/aarti_providers.dart';
-import 'package:svanta/features/aarti/data/aarti_repository.dart';
-import 'package:svanta/features/aarti/domain/aarti.dart';
-import 'package:svanta/features/aarti/presentation/aarti_list_screen.dart';
-import 'package:svanta/features/favorites/application/favorites_controller.dart';
+import 'package:svant/features/aarti/application/aarti_providers.dart';
+import 'package:svant/features/aarti/data/aarti_repository.dart';
+import 'package:svant/features/aarti/domain/aarti.dart';
+import 'package:svant/features/aarti/presentation/aarti_list_screen.dart';
+import 'package:svant/features/favorites/application/favorites_controller.dart';
 
 class _FakeAartiRepository implements AartiRepository {
   @override
