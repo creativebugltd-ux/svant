@@ -27,7 +27,7 @@ class AartiListScreen extends ConsumerWidget {
         actions: [
           IconButton(
             onPressed: () => context.push('/about'),
-            icon: const Icon(Icons.info_outline),
+            icon: const SvantInfoIcon(size: 22),
             tooltip: 'About Svānt',
           ),
         ],

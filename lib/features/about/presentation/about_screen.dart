@@ -5,7 +5,7 @@ import '../../../core/brand/svant_brand.dart';
 import '../../../core/theme/app_theme.dart';
 
 /// About Svānt — the meaning of the name, the inspiration, how to get in touch,
-/// and a place to suggest improvements.
+/// and a place to help make the app better.
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
 
@@ -51,7 +51,7 @@ class _AboutScreenState extends State<AboutScreen> {
       _feedback.clear();
       FocusScope.of(context).unfocus();
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Thank you — that means a lot.')),
+        const SnackBar(content: Text('Thank you — we read everything.')),
       );
     }
   }
@@ -85,20 +85,22 @@ class _AboutScreenState extends State<AboutScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('स्वान्त', style: devanagariStyle(color: ink, fontSize: 30)),
-                const SizedBox(height: 8),
+                Text('स्वान्त्', style: devanagariStyle(color: ink, fontSize: 30)),
+                const SizedBox(height: 10),
+                _Body('Svānt speaks to the inner heart — the inmost self, the place within.'),
                 _Body(
-                  'Svānt (svānta) means "one’s own inner heart — one’s inmost self." '
-                  'It joins sva, "one’s own," with anta, "the innermost part."',
+                  "There is a beautiful echo of the word in the opening of Tulsidas's "
+                  'Rāmcaritmānas, where he describes telling the story '
+                  'svāntaḥ sukhāya — for the joy of his own heart.',
                 ),
                 _Body(
-                  'In the opening of the Rāmcaritmānas, Tulsidas says he tells the story '
-                  'svāntaḥ sukhāya — "for the joy of his own heart." That is the whole idea of '
-                  'the app in three words.',
+                  'That idea sits at the heart of Svānt: practice does not always begin '
+                  'with seeking something outside ourselves. Sometimes it begins by '
+                  'returning within.',
                 ),
                 _Body(
-                  'The final vowel is dropped the way it is across northern India — Rām, not '
-                  'Rāma — so the name is spoken "Svānt," and the accented ā is set in gold.',
+                  'The ā is deliberately retained in the name, and in our identity it is '
+                  'always set in gold.',
                 ),
               ],
             ),
@@ -109,32 +111,50 @@ class _AboutScreenState extends State<AboutScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                _Body('Aarti is an offering of light.'),
                 _Body(
-                  'Aarti is the offering of light. Every evening, in temples and in homes, a '
-                  'small flame is circled before the divine — and the same light is understood '
-                  'to burn within.',
+                  'Every evening, a small flame is lifted before the divine. But the '
+                  'gesture points to something deeper too: the light we offer outward is '
+                  'also a light we tend within.',
                 ),
+                _Body('Svānt is a place to return to that practice.'),
                 _Body(
-                  'Svānt is built around that idea. It gathers the aartis, stotras and mantras '
-                  'of the Sanatan tradition, the meaning behind the words, and the rhythm of the '
-                  'festival year — quietly, without noise, and free of ads on the pages where you '
-                  'actually pray.',
+                  'It brings together the aartis, stotras and mantras of the Sanātana '
+                  'tradition, with their meanings, pronunciations and stories, alongside '
+                  'the rhythm of the festival year.',
                 ),
+                _Lines(const ['No noise.', 'No advertising between you and the prayer.']),
                 _Body(
-                  'It began as a small Marathi collection that a few thousand people kept asking '
-                  'to grow. This is that, rebuilt to last.',
+                  'Just the words, the meaning and the practice — made easier to return '
+                  'to, every day.',
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    'Svānt is the inner light you tend.',
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      height: 1.6,
+                      fontStyle: FontStyle.italic,
+                      color: ink,
+                    ),
+                  ),
                 ),
               ],
             ),
           ),
 
           _Section(
-            title: 'Contact',
+            title: 'Get in touch',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _Body('Questions, corrections to a text, or partnership ideas — write to us.'),
-                const SizedBox(height: 4),
+                _Lines(const [
+                  'A correction to a text.',
+                  'A question.',
+                  'A partnership idea.',
+                  'Or simply something you think we should know.',
+                ]),
+                const SizedBox(height: 6),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
@@ -148,21 +168,24 @@ class _AboutScreenState extends State<AboutScreen> {
           ),
 
           _Section(
-            title: 'Suggest an improvement',
+            title: 'Help make Svānt better',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _Body('What would make Svānt better for you? A text you want added, '
-                    'something confusing, anything at all.'),
-                const SizedBox(height: 12),
+                _Body('What would you like to see here?'),
+                _Lines(const [
+                  'A text you want us to add?',
+                  "Something that isn't clear?",
+                  'A feature that would make your practice easier?',
+                ]),
+                _Body('Tell us. We read everything.'),
+                const SizedBox(height: 10),
                 TextField(
                   controller: _feedback,
                   minLines: 3,
                   maxLines: 6,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(
-                    hintText: 'Your suggestion…',
-                  ),
+                  decoration: const InputDecoration(hintText: 'Your message…'),
                 ),
                 const SizedBox(height: 12),
                 Align(
@@ -215,7 +238,7 @@ class _Section extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 6, bottom: 10),
+            padding: const EdgeInsets.only(top: 6, bottom: 12),
             child: Divider(color: theme.dividerColor, height: 1),
           ),
           child,
@@ -237,6 +260,26 @@ class _Body extends StatelessWidget {
       child: Text(
         text,
         style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.62),
+      ),
+    );
+  }
+}
+
+/// A tight stack of short lines, as in the source copy.
+class _Lines extends StatelessWidget {
+  const _Lines(this.lines);
+
+  final List<String> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final style =
+        Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [for (final l in lines) Text(l, style: style)],
       ),
     );
   }
