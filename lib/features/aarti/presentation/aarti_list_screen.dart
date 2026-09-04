@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/brand/svant_brand.dart';
 import '../../../core/brand/svant_icons.dart';
+import '../../../core/theme/app_theme.dart';
 import '../application/aarti_providers.dart';
 import '../domain/aarti.dart';
 
@@ -100,14 +101,23 @@ class _AartiCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(aarti.title, style: theme.textTheme.titleLarge),
+              Text(
+                aarti.title,
+                style: devanagariTitleStyle(
+                  color: theme.colorScheme.onSurface,
+                  fontSize: 19,
+                ),
+              ),
               const SizedBox(height: 4),
               Text(
                 aarti.firstLine,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodyMedium
-                    ?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.7)),
+                style: devanagariStyle(
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                  fontSize: 13,
+                  height: 1.3,
+                ),
               ),
               const SizedBox(height: 10),
               Text(

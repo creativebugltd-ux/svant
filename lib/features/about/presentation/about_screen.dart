@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/brand/svant_brand.dart';
 import '../../../core/brand/svant_icons.dart';
+import '../../../core/brand/svant_pattern.dart';
 import '../../../core/theme/app_theme.dart';
 
 /// About Svānt — the meaning of the name, the inspiration, how to get in touch,
@@ -63,7 +64,12 @@ class _AboutScreenState extends State<AboutScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('About Svānt')),
-      body: ListView(
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: SvantPattern(color: ink, opacity: 0.03),
+          ),
+          ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
         children: [
           const SizedBox(height: 8),
@@ -144,6 +150,24 @@ class _AboutScreenState extends State<AboutScreen> {
           ),
 
           _Section(
+            title: 'What Svānt stands for',
+            child: Column(
+              children: const [
+                _Value(SvantIconData.rooted, 'Rooted',
+                    'In tradition, not trapped by nostalgia.'),
+                _Value(SvantIconData.authentic, 'Authentic',
+                    'Plain-spoken. No claims, no pretense.'),
+                _Value(SvantIconData.crafted, 'Crafted',
+                    'Material, detail and meaning.'),
+                _Value(SvantIconData.calm, 'Calm',
+                    'Quiet confidence. Deep, not loud.'),
+                _Value(SvantIconData.forAll, 'For all',
+                    "For today's seeker. For the world."),
+              ],
+            ),
+          ),
+
+          _Section(
             title: 'Get in touch',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,6 +231,57 @@ class _AboutScreenState extends State<AboutScreen> {
                 color: ink.withValues(alpha: 0.45),
                 letterSpacing: 0.5,
               ),
+            ),
+          ),
+        ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Value extends StatelessWidget {
+  const _Value(this.icon, this.label, this.description);
+
+  final SvantIconData icon;
+  final String label;
+  final String description;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: SvantIcon(icon, size: 22, color: theme.colorScheme.primary),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label.toUpperCase(),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    fontSize: 11.5,
+                    letterSpacing: 1.4,
+                    color: theme.colorScheme.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  description,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
+                    height: 1.5,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

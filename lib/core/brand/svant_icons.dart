@@ -16,6 +16,12 @@ enum SvantIconData {
   mala, // mantras / japa — a ring of beads
   textSmall,
   textLarge,
+  // brand values
+  rooted,
+  authentic,
+  crafted,
+  calm,
+  forAll,
 }
 
 class SvantIcon extends StatelessWidget {
@@ -159,6 +165,92 @@ class _IconPainter extends CustomPainter {
 
       case SvantIconData.textLarge:
         _letterA(canvas, 12, 19.5, 15, line);
+
+      case SvantIconData.rooted:
+        // a bud on a stem, with roots
+        canvas.drawPath(
+          Path()
+            ..moveTo(12, 3)
+            ..cubicTo(12, 3, 14.4, 6, 14.4, 8.2)
+            ..arcToPoint(const Offset(9.6, 8.2),
+                radius: const Radius.circular(2.4), largeArc: true)
+            ..cubicTo(9.6, 6, 12, 3, 12, 3)
+            ..close(),
+          line,
+        );
+        canvas.drawLine(const Offset(12, 8.2), const Offset(12, 15), line);
+        canvas.drawPath(
+          Path()
+            ..moveTo(12, 15)
+            ..cubicTo(12, 18, 8.5, 18.5, 7, 21)
+            ..moveTo(12, 15)
+            ..cubicTo(12, 18, 15.5, 18.5, 17, 21)
+            ..moveTo(12, 15)
+            ..lineTo(12, 21),
+          line,
+        );
+
+      case SvantIconData.authentic:
+        // an open palm — abhaya
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            const Rect.fromLTWH(8, 10, 8.5, 10),
+            const Radius.circular(3),
+          ),
+          line,
+        );
+        canvas.drawLine(const Offset(9.7, 10), const Offset(9.7, 7), line);
+        canvas.drawLine(const Offset(12.2, 10), const Offset(12.2, 6.4), line);
+        canvas.drawLine(const Offset(14.7, 10), const Offset(14.7, 7.2), line);
+        canvas.drawLine(const Offset(8, 13), const Offset(5.6, 15.2), line);
+
+      case SvantIconData.crafted:
+        // a flame with two leaves at its base
+        canvas.drawPath(
+          Path()
+            ..moveTo(12, 3.5)
+            ..cubicTo(12, 3.5, 15, 7.2, 15, 9.6)
+            ..arcToPoint(const Offset(9, 9.6),
+                radius: const Radius.circular(3), largeArc: true)
+            ..cubicTo(9, 7.2, 12, 3.5, 12, 3.5)
+            ..close(),
+          line,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(12, 14)
+            ..cubicTo(9.5, 13, 7.5, 14.6, 6.4, 18)
+            ..moveTo(12, 14)
+            ..cubicTo(14.5, 13, 16.5, 14.6, 17.6, 18),
+          line,
+        );
+        canvas.drawLine(const Offset(12, 12), const Offset(12, 19), line);
+
+      case SvantIconData.calm:
+        for (final j in const [8.5, 12.0, 15.5]) {
+          canvas.drawPath(
+            Path()
+              ..moveTo(4, j)
+              ..cubicTo(6.7, j - 2.4, 9.3, j + 2.4, 12, j)
+              ..cubicTo(14.7, j - 2.4, 17.3, j + 2.4, 20, j),
+            line,
+          );
+        }
+
+      case SvantIconData.forAll:
+        canvas.drawCircle(const Offset(12, 12), 9, line);
+        canvas.drawOval(
+          Rect.fromCenter(center: const Offset(12, 12), width: 18, height: 9),
+          line,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(12, 3)
+            ..cubicTo(6.5, 7, 6.5, 17, 12, 21)
+            ..cubicTo(17.5, 17, 17.5, 7, 12, 3)
+            ..close(),
+          line,
+        );
     }
 
     canvas.restore();

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/brand/svant_brand.dart';
+import '../../../core/brand/svant_pattern.dart';
 
 /// The opening screen: pre-dawn ground, the mark ignites, the wordmark rises,
 /// then it dissolves into the landing page. Tap anywhere to skip.
@@ -84,7 +85,15 @@ class _SplashScreenState extends State<SplashScreen>
         onTap: _leave,
         child: Scaffold(
           backgroundColor: SvantColors.predawnGround,
-          body: Center(
+          body: Stack(
+            children: [
+              const Positioned.fill(
+                child: SvantPattern(
+                  color: SvantColors.predawnGold,
+                  opacity: 0.055,
+                ),
+              ),
+              Center(
             child: AnimatedBuilder(
               animation: _c,
               builder: (context, _) {
@@ -129,6 +138,8 @@ class _SplashScreenState extends State<SplashScreen>
                 );
               },
             ),
+              ),
+            ],
           ),
         ),
       ),

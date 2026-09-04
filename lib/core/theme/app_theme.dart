@@ -145,16 +145,26 @@ class AppTheme {
   }
 }
 
-/// Devanagari text style for aarti / stotra bodies.
+/// One Devanagari face for all Sanskrit / Marathi content — Tiro Devanagari
+/// Marathi. Used for aarti bodies *and* every aarti title (library cards,
+/// favourites, the detail app bar) so they read as one hand.
 TextStyle devanagariStyle({
   required Color color,
   double fontSize = 20,
   FontWeight weight = FontWeight.w400,
+  double height = 1.9,
 }) {
   return GoogleFonts.tiroDevanagariMarathi(
     color: color,
     fontSize: fontSize,
     fontWeight: weight,
-    height: 1.9,
+    height: height,
   );
 }
+
+/// Title-weight variant of [devanagariStyle] for aarti headings.
+TextStyle devanagariTitleStyle({
+  required Color color,
+  double fontSize = 19,
+}) =>
+    devanagariStyle(color: color, fontSize: fontSize, height: 1.35);

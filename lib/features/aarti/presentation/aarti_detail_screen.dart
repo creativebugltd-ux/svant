@@ -36,7 +36,13 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: const _BackButton(),
-        title: Text(aarti.title),
+        title: Text(
+          aarti.title,
+          style: devanagariTitleStyle(
+            color: theme.colorScheme.onSurface,
+            fontSize: 18,
+          ),
+        ),
         actions: [
           IconButton(
             tooltip: isFav ? 'Remove from favourites' : 'Add to favourites',

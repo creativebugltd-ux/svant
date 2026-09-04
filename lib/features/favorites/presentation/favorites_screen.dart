@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../../aarti/application/aarti_providers.dart';
 import '../application/favorites_controller.dart';
 
@@ -37,11 +38,22 @@ class FavoritesScreen extends ConsumerWidget {
                 return Card(
                   clipBehavior: Clip.antiAlias,
                   child: ListTile(
-                    title: Text(a.title, style: theme.textTheme.titleLarge),
+                    title: Text(
+                      a.title,
+                      style: devanagariTitleStyle(
+                        color: theme.colorScheme.onSurface,
+                        fontSize: 18,
+                      ),
+                    ),
                     subtitle: Text(
                       a.firstLine,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
+                      style: devanagariStyle(
+                        color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                        fontSize: 13,
+                        height: 1.3,
+                      ),
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.go('/aarti/${a.id}'),
