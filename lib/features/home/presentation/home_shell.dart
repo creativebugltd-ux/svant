@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/brand/svant_icons.dart';
 import '../../aarti/presentation/aarti_list_screen.dart';
 import '../../favorites/presentation/favorites_screen.dart';
 
@@ -26,13 +27,12 @@ class _HomeShellState extends State<HomeShell> {
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book),
+            icon: SvantIcon(SvantIconData.book, size: 24),
             label: 'Library',
           ),
           NavigationDestination(
-            icon: Icon(Icons.favorite_outline),
-            selectedIcon: Icon(Icons.favorite),
+            icon: SvantIcon(SvantIconData.heart, size: 24),
+            selectedIcon: SvantIcon(SvantIconData.heartFilled, size: 24),
             label: 'Favourites',
           ),
         ],

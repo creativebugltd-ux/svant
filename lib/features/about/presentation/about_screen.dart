@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/brand/svant_brand.dart';
+import '../../../core/brand/svant_icons.dart';
 import '../../../core/theme/app_theme.dart';
 
 /// About Svānt — the meaning of the name, the inspiration, how to get in touch,
@@ -14,8 +15,7 @@ class AboutScreen extends StatefulWidget {
 }
 
 class _AboutScreenState extends State<AboutScreen> {
-  // Placeholder — swap for the real address once it's set up.
-  static const _contactEmail = 'hello@svant.app';
+  static const _contactEmail = 'CBLDevTeam@gmail.com';
   final _feedback = TextEditingController();
 
   @override
@@ -159,7 +159,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
                     onPressed: () => _mail(),
-                    icon: const Icon(Icons.mail_outline, size: 18),
+                    icon: const SvantIcon(SvantIconData.mail, size: 18),
                     label: const Text(_contactEmail),
                   ),
                 ),

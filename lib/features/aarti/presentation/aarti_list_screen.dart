@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/brand/svant_brand.dart';
+import '../../../core/brand/svant_icons.dart';
 import '../application/aarti_providers.dart';
 import '../domain/aarti.dart';
 
@@ -27,7 +28,7 @@ class AartiListScreen extends ConsumerWidget {
         actions: [
           IconButton(
             onPressed: () => context.push('/about'),
-            icon: const SvantInfoIcon(size: 22),
+            icon: const SvantIcon(SvantIconData.info, size: 22),
             tooltip: 'About Svānt',
           ),
         ],
@@ -53,7 +54,11 @@ class AartiListScreen extends ConsumerWidget {
                   textInputAction: TextInputAction.search,
                   decoration: const InputDecoration(
                     hintText: 'Search aartis, deities…',
-                    prefixIcon: Icon(Icons.search),
+                    prefixIcon: Padding(
+                      padding: EdgeInsets.all(12),
+                      child: SvantIcon(SvantIconData.search, size: 20),
+                    ),
+                    prefixIconConstraints: BoxConstraints(minWidth: 44, minHeight: 44),
                   ),
                 ),
               ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/brand/svant_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../favorites/application/favorites_controller.dart';
 import '../application/aarti_providers.dart';
@@ -39,8 +40,13 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
         actions: [
           IconButton(
             tooltip: isFav ? 'Remove from favourites' : 'Add to favourites',
-            icon: Icon(isFav ? Icons.favorite : Icons.favorite_outline),
-            color: isFav ? theme.colorScheme.primary : null,
+            icon: SvantIcon(
+              isFav ? SvantIconData.heartFilled : SvantIconData.heart,
+              size: 22,
+              color: isFav
+                  ? theme.colorScheme.primary
+                  : theme.colorScheme.onSurface,
+            ),
             onPressed: () =>
                 ref.read(favoritesProvider.notifier).toggle(aarti.id),
           ),
@@ -97,7 +103,7 @@ class _ReadingControls extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
-          const Icon(Icons.text_fields, size: 18),
+          const SvantIcon(SvantIconData.textSmall, size: 18),
           Expanded(
             child: Slider(
               min: 16,
@@ -106,7 +112,7 @@ class _ReadingControls extends StatelessWidget {
               onChanged: onChanged,
             ),
           ),
-          const Icon(Icons.text_fields, size: 26),
+          const SvantIcon(SvantIconData.textLarge, size: 26),
         ],
       ),
     );

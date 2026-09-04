@@ -104,53 +104,6 @@ class _MarkPainter extends CustomPainter {
       old.color != color || old.withBindu != withBindu;
 }
 
-/// "i in a circle", drawn in the Svānt icon style — single-weight line,
-/// rounded caps, warm. Used for the About entry.
-class SvantInfoIcon extends StatelessWidget {
-  const SvantInfoIcon({super.key, this.size = 22, this.color});
-
-  final double size;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = color ??
-        Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.62);
-    return SizedBox.square(
-      dimension: size,
-      child: CustomPaint(painter: _InfoPainter(c)),
-    );
-  }
-}
-
-class _InfoPainter extends CustomPainter {
-  _InfoPainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final s = size.width / 24;
-    final stroke = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.8 * s
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..isAntiAlias = true;
-    final fill = Paint()
-      ..color = color
-      ..isAntiAlias = true;
-
-    canvas.drawCircle(Offset(12 * s, 12 * s), 9.2 * s, stroke);
-    canvas.drawLine(Offset(12 * s, 11 * s), Offset(12 * s, 16.4 * s), stroke);
-    canvas.drawCircle(Offset(12 * s, 7.7 * s), 1.15 * s, fill);
-  }
-
-  @override
-  bool shouldRepaint(_InfoPainter old) => old.color != color;
-}
-
 /// The wordmark: lowercase "svānt" in Marcellus, the "ā" in gold.
 class SvantWordmark extends StatelessWidget {
   const SvantWordmark({
