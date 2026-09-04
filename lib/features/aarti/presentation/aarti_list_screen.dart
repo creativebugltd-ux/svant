@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/brand/svant_brand.dart';
 import '../../../core/brand/svant_icons.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../application/aarti_providers.dart';
 import '../domain/aarti.dart';
 
@@ -15,6 +16,7 @@ class AartiListScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final listAsync = ref.watch(aartiListProvider);
     final theme = Theme.of(context);
+    final l = L.of(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -30,7 +32,7 @@ class AartiListScreen extends ConsumerWidget {
           IconButton(
             onPressed: () => context.push('/about'),
             icon: const SvantIcon(SvantIconData.info, size: 22),
-            tooltip: 'About Svānt',
+            tooltip: l.aboutTooltip,
           ),
         ],
       ),
@@ -39,7 +41,7 @@ class AartiListScreen extends ConsumerWidget {
         error: (e, _) => Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Text('Could not load the library.\n$e',
+            child: Text('${l.libraryLoadError}\n$e',
                 textAlign: TextAlign.center),
           ),
         ),
@@ -53,20 +55,21 @@ class AartiListScreen extends ConsumerWidget {
                   onChanged: (v) =>
                       ref.read(aartiQueryProvider.notifier).state = v,
                   textInputAction: TextInputAction.search,
-                  decoration: const InputDecoration(
-                    hintText: 'Search aartis, deities…',
-                    prefixIcon: Padding(
+                  decoration: InputDecoration(
+                    hintText: l.searchHint,
+                    prefixIcon: const Padding(
                       padding: EdgeInsets.all(12),
                       child: SvantIcon(SvantIconData.search, size: 20),
                     ),
-                    prefixIconConstraints: BoxConstraints(minWidth: 44, minHeight: 44),
+                    prefixIconConstraints:
+                        const BoxConstraints(minWidth: 44, minHeight: 44),
                   ),
                 ),
               ),
               Expanded(
                 child: results.isEmpty
                     ? Center(
-                        child: Text('No matches',
+                        child: Text(l.noMatches,
                             style: theme.textTheme.bodyMedium),
                       )
                     : ListView.separated(

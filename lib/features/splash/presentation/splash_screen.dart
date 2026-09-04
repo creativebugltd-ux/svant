@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/brand/svant_brand.dart';
 import '../../../core/brand/svant_pattern.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// The opening screen: pre-dawn ground, the mark ignites, the wordmark rises,
 /// then it dissolves into the landing page. Tap anywhere to skip.
@@ -126,7 +127,7 @@ class _SplashScreenState extends State<SplashScreen>
                     Opacity(
                       opacity: _tagIn.value * 0.85,
                       child: Text(
-                        'a daily return to your own inner light',
+                        L.of(context).tagline,
                         style: TextStyle(
                           color: SvantColors.predawnInk.withValues(alpha: 0.7),
                           fontSize: 12.5,

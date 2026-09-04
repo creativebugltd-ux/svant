@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../aarti/application/aarti_providers.dart';
 import '../application/favorites_controller.dart';
 
@@ -12,18 +13,19 @@ class FavoritesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final l = L.of(context);
     final favIds = ref.watch(favoritesProvider);
     final all = ref.watch(aartiListProvider).valueOrNull ?? const [];
     final favorites = all.where((a) => favIds.contains(a.id)).toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Favourites')),
+      appBar: AppBar(title: Text(l.navFavourites)),
       body: favorites.isEmpty
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(32),
                 child: Text(
-                  'Tap the heart on any aarti to keep it here.',
+                  l.favouritesEmpty,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium,
                 ),

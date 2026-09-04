@@ -7,6 +7,7 @@ import 'package:svant/features/aarti/data/aarti_repository.dart';
 import 'package:svant/features/aarti/domain/aarti.dart';
 import 'package:svant/features/aarti/presentation/aarti_list_screen.dart';
 import 'package:svant/features/favorites/application/favorites_controller.dart';
+import 'package:svant/l10n/app_localizations.dart';
 
 class _FakeAartiRepository implements AartiRepository {
   @override
@@ -44,11 +45,16 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           aartiRepositoryProvider.overrideWithValue(_FakeAartiRepository()),
         ],
-        child: const MaterialApp(home: AartiListScreen()),
+        child: const MaterialApp(
+          localizationsDelegates: L.localizationsDelegates,
+          supportedLocales: L.supportedLocales,
+          home: AartiListScreen(),
+        ),
       ),
     );
 
-    // First frame: loading. Next microtask: the future resolves. Then rebuild.
+    // Localisations load synchronously; the fake repo resolves on a microtask.
+    await tester.pump();
     await tester.pump();
     await tester.pump();
 

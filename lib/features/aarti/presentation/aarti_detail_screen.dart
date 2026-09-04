@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/brand/svant_icons.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../favorites/application/favorites_controller.dart';
 import '../application/aarti_providers.dart';
 
@@ -23,11 +24,12 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
   Widget build(BuildContext context) {
     final aarti = ref.watch(aartiByIdProvider(widget.id));
     final theme = Theme.of(context);
+    final l = L.of(context);
 
     if (aarti == null) {
       return Scaffold(
         appBar: AppBar(leading: const _BackButton()),
-        body: const Center(child: Text('Not found')),
+        body: Center(child: Text(l.notFound)),
       );
     }
 
@@ -45,7 +47,7 @@ class _AartiDetailScreenState extends ConsumerState<AartiDetailScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: isFav ? 'Remove from favourites' : 'Add to favourites',
+            tooltip: isFav ? l.removeFavourite : l.addFavourite,
             icon: SvantIcon(
               isFav ? SvantIconData.heartFilled : SvantIconData.heart,
               size: 22,

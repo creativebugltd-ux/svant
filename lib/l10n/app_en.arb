@@ -1,0 +1,75 @@
+{
+  "@@locale": "en",
+  "appName": "Svānt",
+  "tagline": "a daily return to your own inner light",
+
+  "navLibrary": "Library",
+  "navFavourites": "Favourites",
+
+  "searchHint": "Search aartis, deities…",
+  "noMatches": "No matches",
+  "libraryLoadError": "Could not load the library.",
+  "aboutTooltip": "About Svānt",
+
+  "favouritesEmpty": "Tap the heart on any aarti to keep it here.",
+
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "notFound": "Not found",
+
+  "aboutTitle": "About Svānt",
+  "language": "Language",
+  "langEnglish": "English",
+  "langMarathi": "मराठी",
+
+  "secMeaning": "The meaning",
+  "secInspiration": "The inspiration",
+  "secValues": "What Svānt stands for",
+  "secContact": "Get in touch",
+  "secFeedback": "Help make Svānt better",
+
+  "meaning1": "Svānt speaks to the inner heart — the inmost self, the place within.",
+  "meaning2": "There is a beautiful echo of the word in the opening of Tulsidas's Rāmcaritmānas, where he describes telling the story svāntaḥ sukhāya — for the joy of his own heart.",
+  "meaning3": "That idea sits at the heart of Svānt: practice does not always begin with seeking something outside ourselves. Sometimes it begins by returning within.",
+  "meaning4": "The ā is deliberately retained in the name, and in our identity it is always set in gold.",
+
+  "inspiration1": "Aarti is an offering of light.",
+  "inspiration2": "Every evening, a small flame is lifted before the divine. But the gesture points to something deeper too: the light we offer outward is also a light we tend within.",
+  "inspiration3": "Svānt is a place to return to that practice.",
+  "inspiration4": "It brings together the aartis, stotras and mantras of the Sanātana tradition, with their meanings, pronunciations and stories, alongside the rhythm of the festival year.",
+  "inspirationNoNoise": "No noise.",
+  "inspirationNoAds": "No advertising between you and the prayer.",
+  "inspiration6": "Just the words, the meaning and the practice — made easier to return to, every day.",
+  "inspirationClose": "Svānt is the inner light you tend.",
+
+  "valRooted": "Rooted",
+  "valRootedDesc": "In tradition, not trapped by nostalgia.",
+  "valAuthentic": "Authentic",
+  "valAuthenticDesc": "Plain-spoken. No claims, no pretense.",
+  "valCrafted": "Crafted",
+  "valCraftedDesc": "Material, detail and meaning.",
+  "valCalm": "Calm",
+  "valCalmDesc": "Quiet confidence. Deep, not loud.",
+  "valForAll": "For all",
+  "valForAllDesc": "For today's seeker. For the world.",
+
+  "contact1": "A correction to a text.",
+  "contact2": "A question.",
+  "contact3": "A partnership idea.",
+  "contact4": "Or simply something you think we should know.",
+  "contactFallback": "Write to us at {email}",
+  "@contactFallback": {
+    "placeholders": { "email": { "type": "String" } }
+  },
+
+  "feedbackQuestion": "What would you like to see here?",
+  "feedback1": "A text you want us to add?",
+  "feedback2": "Something that isn't clear?",
+  "feedback3": "A feature that would make your practice easier?",
+  "feedbackClose": "Tell us. We read everything.",
+  "feedbackHint": "Your message…",
+  "sendButton": "Send",
+  "feedbackThanks": "Thank you — we read everything.",
+
+  "appVersion": "Svānt · v1.0.0"
+}

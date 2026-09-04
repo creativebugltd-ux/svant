@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/brand/svant_icons.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../aarti/presentation/aarti_list_screen.dart';
 import '../../favorites/presentation/favorites_screen.dart';
 
@@ -20,20 +21,21 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
+    final l = L.of(context);
     return Scaffold(
       body: IndexedStack(index: _index, children: _tabs),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: SvantIcon(SvantIconData.book, size: 24),
-            label: 'Library',
+            icon: const SvantIcon(SvantIconData.book, size: 24),
+            label: l.navLibrary,
           ),
           NavigationDestination(
-            icon: SvantIcon(SvantIconData.heart, size: 24),
-            selectedIcon: SvantIcon(SvantIconData.heartFilled, size: 24),
-            label: 'Favourites',
+            icon: const SvantIcon(SvantIconData.heart, size: 24),
+            selectedIcon: const SvantIcon(SvantIconData.heartFilled, size: 24),
+            label: l.navFavourites,
           ),
         ],
       ),
