@@ -3,26 +3,26 @@ import 'package:google_fonts/google_fonts.dart';
 
 /// Colour and type foundations for Svānt.
 ///
-/// Palette is drawn from the founding brief: warm parchment grounds, warm
-/// near-black ink, a single ghee-flame gold accent, and a "pre-dawn" dark mode.
+/// Values are the locked brand-sheet tokens: warm parchment grounds, warm
+/// near-black ink, the ghee-gold accent, and a "pre-dawn" dark palette.
 class AppPalette {
-  // Light — warm parchment / sandstone.
-  static const groundLight = Color(0xFFF3EDDF);
-  static const surfaceLight = Color(0xFFFBF7EC);
-  static const surfaceAltLight = Color(0xFFECE2CC);
-  static const inkLight = Color(0xFF2A2620);
-  static const inkSoftLight = Color(0xFF5B5346);
-  static const ruleLight = Color(0xFFD9CDAD);
-  static const accentLight = Color(0xFFB0742A);
+  // Light — parchment.
+  static const groundLight = Color(0xFFF4EEDF); // parchment
+  static const surfaceLight = Color(0xFFFBF7EC); // raised
+  static const surfaceAltLight = Color(0xFFEDE3CB);
+  static const inkLight = Color(0xFF262019);
+  static const inkSoftLight = Color(0xFF5B5244);
+  static const ruleLight = Color(0xFFD8CBAC);
+  static const accentLight = Color(0xFFB0742A); // ghee-gold
 
-  // Dark — "pre-dawn": deep warm black, parchment text, the same gold.
-  static const groundDark = Color(0xFF17140E);
-  static const surfaceDark = Color(0xFF201C15);
-  static const surfaceAltDark = Color(0xFF2B251A);
-  static const inkDark = Color(0xFFEEE3CC);
-  static const inkSoftDark = Color(0xFFB8AC90);
-  static const ruleDark = Color(0xFF3A3327);
-  static const accentDark = Color(0xFFD69A4C);
+  // Dark — "pre-dawn".
+  static const groundDark = Color(0xFF141009); // ground
+  static const surfaceDark = Color(0xFF1E1810); // raised
+  static const surfaceAltDark = Color(0xFF261F14);
+  static const inkDark = Color(0xFFEFE4CC);
+  static const inkSoftDark = Color(0xFFB7AB8F);
+  static const ruleDark = Color(0xFF372E1F);
+  static const accentDark = Color(0xFFD89A4C);
 }
 
 class AppTheme {

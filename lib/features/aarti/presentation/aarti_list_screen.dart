@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/brand/svant_brand.dart';
 import '../application/aarti_providers.dart';
 import '../domain/aarti.dart';
 
@@ -14,7 +15,23 @@ class AartiListScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Svānt')),
+      appBar: AppBar(
+        titleSpacing: 12,
+        title: Row(
+          children: [
+            SvantMark(size: 26, color: theme.colorScheme.primary),
+            const SizedBox(width: 10),
+            const SvantWordmark(fontSize: 22),
+          ],
+        ),
+        actions: [
+          IconButton(
+            onPressed: () => context.push('/about'),
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'About Svānt',
+          ),
+        ],
+      ),
       body: listAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(

@@ -1,4 +1,4 @@
-﻿name: svant
+name: svant
 description: "Svānt - daily practice and living tradition"
 publish_to: 'none'
 
@@ -16,6 +16,7 @@ dependencies:
   go_router: ^18.0.0
   google_fonts: ^8.2.1
   shared_preferences: ^2.5.5
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:
