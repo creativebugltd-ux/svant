@@ -19,7 +19,7 @@ class AboutScreen extends ConsumerStatefulWidget {
 }
 
 class _AboutScreenState extends ConsumerState<AboutScreen> {
-  static const _contactEmail = 'CBLDevTeam@gmail.com';
+  static const _contactEmail = 'creativebugltd@gmail.com';
   final _feedback = TextEditingController();
 
   @override
@@ -133,7 +133,6 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                     _Body(l.meaning1),
                     _Body(l.meaning2),
                     _Body(l.meaning3),
-                    _Body(l.meaning4),
                   ],
                 ),
               ),
@@ -147,8 +146,6 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                     _Body(l.inspiration2),
                     _Body(l.inspiration3),
                     _Body(l.inspiration4),
-                    _Lines([l.inspirationNoNoise, l.inspirationNoAds]),
-                    _Body(l.inspiration6),
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
