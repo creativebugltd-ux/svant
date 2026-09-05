@@ -106,7 +106,7 @@ abstract class L {
   /// No description provided for @tagline.
   ///
   /// In en, this message translates to:
-  /// **'a daily return to your own inner light'**
+  /// **'a daily journey back to your own inner light, with Svānt'**
   String get tagline;
 
   /// No description provided for @navLibrary.
@@ -193,191 +193,119 @@ abstract class L {
   /// **'मराठी'**
   String get langMarathi;
 
-  /// No description provided for @secMeaning.
+  /// No description provided for @nameGloss.
   ///
   /// In en, this message translates to:
-  /// **'The meaning'**
-  String get secMeaning;
+  /// **'one\'s own inner heart'**
+  String get nameGloss;
 
-  /// No description provided for @secInspiration.
+  /// No description provided for @secName.
   ///
   /// In en, this message translates to:
-  /// **'The inspiration'**
-  String get secInspiration;
+  /// **'The name'**
+  String get secName;
 
-  /// No description provided for @secValues.
+  /// No description provided for @secWhy.
   ///
   /// In en, this message translates to:
-  /// **'What Svānt stands for'**
-  String get secValues;
+  /// **'Why we made it'**
+  String get secWhy;
 
-  /// No description provided for @secContact.
+  /// No description provided for @secWrite.
   ///
   /// In en, this message translates to:
-  /// **'Get in touch'**
-  String get secContact;
+  /// **'Write to us'**
+  String get secWrite;
 
-  /// No description provided for @secFeedback.
+  /// No description provided for @secGrow.
   ///
   /// In en, this message translates to:
-  /// **'Help make Svānt better'**
-  String get secFeedback;
+  /// **'Help it grow'**
+  String get secGrow;
 
-  /// No description provided for @meaning1.
+  /// No description provided for @name1.
   ///
   /// In en, this message translates to:
-  /// **'Svānt speaks to the inner heart — the inmost self, the place within.'**
-  String get meaning1;
+  /// **'svānta — from sva, \'one\'s own\', and anta, \'the innermost\'.'**
+  String get name1;
 
-  /// No description provided for @meaning2.
+  /// No description provided for @name2.
   ///
   /// In en, this message translates to:
-  /// **'There is a beautiful echo of the word in the opening of Tulsidas\'s Rāmcaritmānas, where he describes telling the story svāntaḥ sukhāya — for the joy of his own heart.'**
-  String get meaning2;
+  /// **'The part of you that is only yours.'**
+  String get name2;
 
-  /// No description provided for @meaning3.
+  /// No description provided for @name3.
   ///
   /// In en, this message translates to:
-  /// **'That idea sits at the heart of Svānt: practice does not always begin with seeking something outside ourselves. Sometimes it begins by returning within.'**
-  String get meaning3;
+  /// **'Tulsidas opens the Rāmcaritmānas by saying he tells the whole story svāntaḥ sukhāya — for the joy of his own heart. Not to teach. Not to be heard. For the quiet pleasure of holding it close.'**
+  String get name3;
 
-  /// No description provided for @meaning4.
+  /// No description provided for @name4.
   ///
   /// In en, this message translates to:
-  /// **'The ā is deliberately retained in the name, and in our identity it is always set in gold.'**
-  String get meaning4;
+  /// **'That is the whole idea.'**
+  String get name4;
 
-  /// No description provided for @inspiration1.
+  /// No description provided for @nameTurn1.
   ///
   /// In en, this message translates to:
-  /// **'Aarti is an offering of light.'**
-  String get inspiration1;
+  /// **'Practice doesn\'t always begin by reaching outward.'**
+  String get nameTurn1;
 
-  /// No description provided for @inspiration2.
+  /// No description provided for @nameTurn2.
   ///
   /// In en, this message translates to:
-  /// **'Every evening, a small flame is lifted before the divine. But the gesture points to something deeper too: the light we offer outward is also a light we tend within.'**
-  String get inspiration2;
+  /// **'Sometimes it begins by turning in.'**
+  String get nameTurn2;
 
-  /// No description provided for @inspiration3.
+  /// No description provided for @why1.
   ///
   /// In en, this message translates to:
-  /// **'Svānt is a place to return to that practice.'**
-  String get inspiration3;
+  /// **'Every evening, a flame is lifted and circled before the divine — the aarti, an offering of light. The gesture says something simple: the light you carry outward is the light you keep within.'**
+  String get why1;
 
-  /// No description provided for @inspiration4.
+  /// No description provided for @why2.
   ///
   /// In en, this message translates to:
-  /// **'It brings together the aartis, stotras and mantras of the Sanātana tradition, with their meanings, pronunciations and stories, alongside the rhythm of the festival year.'**
-  String get inspiration4;
+  /// **'Somewhere along the way, the words got harder to reach. Scattered across books, half-remembered, buried under pop-ups and paywalls and things asking for your attention.'**
+  String get why2;
 
-  /// No description provided for @inspirationNoNoise.
+  /// No description provided for @why3.
+  ///
+  /// In en, this message translates to:
+  /// **'Svānt is a place to put them back within reach.'**
+  String get why3;
+
+  /// No description provided for @why4.
+  ///
+  /// In en, this message translates to:
+  /// **'The aartis, stotras and mantras of the tradition — with their meanings, their sound, the stories behind them — set to the turning of the festival year.'**
+  String get why4;
+
+  /// No description provided for @whyNoNoise.
   ///
   /// In en, this message translates to:
   /// **'No noise.'**
-  String get inspirationNoNoise;
+  String get whyNoNoise;
 
-  /// No description provided for @inspirationNoAds.
+  /// No description provided for @whyNothingBetween.
   ///
   /// In en, this message translates to:
-  /// **'No advertising between you and the prayer.'**
-  String get inspirationNoAds;
+  /// **'Nothing between you and the prayer.'**
+  String get whyNothingBetween;
 
-  /// No description provided for @inspiration6.
+  /// No description provided for @why6.
   ///
   /// In en, this message translates to:
-  /// **'Just the words, the meaning and the practice — made easier to return to, every day.'**
-  String get inspiration6;
+  /// **'Just the words, and the practice of returning to them.'**
+  String get why6;
 
-  /// No description provided for @inspirationClose.
+  /// No description provided for @writeIntro.
   ///
   /// In en, this message translates to:
-  /// **'Svānt is the inner light you tend.'**
-  String get inspirationClose;
-
-  /// No description provided for @valRooted.
-  ///
-  /// In en, this message translates to:
-  /// **'Rooted'**
-  String get valRooted;
-
-  /// No description provided for @valRootedDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'In tradition, not trapped by nostalgia.'**
-  String get valRootedDesc;
-
-  /// No description provided for @valAuthentic.
-  ///
-  /// In en, this message translates to:
-  /// **'Authentic'**
-  String get valAuthentic;
-
-  /// No description provided for @valAuthenticDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Plain-spoken. No claims, no pretense.'**
-  String get valAuthenticDesc;
-
-  /// No description provided for @valCrafted.
-  ///
-  /// In en, this message translates to:
-  /// **'Crafted'**
-  String get valCrafted;
-
-  /// No description provided for @valCraftedDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Material, detail and meaning.'**
-  String get valCraftedDesc;
-
-  /// No description provided for @valCalm.
-  ///
-  /// In en, this message translates to:
-  /// **'Calm'**
-  String get valCalm;
-
-  /// No description provided for @valCalmDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Quiet confidence. Deep, not loud.'**
-  String get valCalmDesc;
-
-  /// No description provided for @valForAll.
-  ///
-  /// In en, this message translates to:
-  /// **'For all'**
-  String get valForAll;
-
-  /// No description provided for @valForAllDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'For today\'s seeker. For the world.'**
-  String get valForAllDesc;
-
-  /// No description provided for @contact1.
-  ///
-  /// In en, this message translates to:
-  /// **'A correction to a text.'**
-  String get contact1;
-
-  /// No description provided for @contact2.
-  ///
-  /// In en, this message translates to:
-  /// **'A question.'**
-  String get contact2;
-
-  /// No description provided for @contact3.
-  ///
-  /// In en, this message translates to:
-  /// **'A partnership idea.'**
-  String get contact3;
-
-  /// No description provided for @contact4.
-  ///
-  /// In en, this message translates to:
-  /// **'Or simply something you think we should know.'**
-  String get contact4;
+  /// **'A line that\'s wrong. A question. An idea. Something you think we should know.'**
+  String get writeIntro;
 
   /// No description provided for @contactFallback.
   ///
@@ -385,35 +313,35 @@ abstract class L {
   /// **'Write to us at {email}'**
   String contactFallback(String email);
 
-  /// No description provided for @feedbackQuestion.
+  /// No description provided for @growQuestion.
   ///
   /// In en, this message translates to:
-  /// **'What would you like to see here?'**
-  String get feedbackQuestion;
+  /// **'What\'s missing?'**
+  String get growQuestion;
 
-  /// No description provided for @feedback1.
+  /// No description provided for @grow1.
   ///
   /// In en, this message translates to:
-  /// **'A text you want us to add?'**
-  String get feedback1;
+  /// **'A text you keep looking for.'**
+  String get grow1;
 
-  /// No description provided for @feedback2.
+  /// No description provided for @grow2.
   ///
   /// In en, this message translates to:
-  /// **'Something that isn\'t clear?'**
-  String get feedback2;
+  /// **'A word that isn\'t clear.'**
+  String get grow2;
 
-  /// No description provided for @feedback3.
+  /// No description provided for @grow3.
   ///
   /// In en, this message translates to:
-  /// **'A feature that would make your practice easier?'**
-  String get feedback3;
+  /// **'Something that would make the practice easier to keep.'**
+  String get grow3;
 
-  /// No description provided for @feedbackClose.
+  /// No description provided for @growClose.
   ///
   /// In en, this message translates to:
-  /// **'Tell us. We read everything.'**
-  String get feedbackClose;
+  /// **'Tell us — we read everything.'**
+  String get growClose;
 
   /// No description provided for @feedbackHint.
   ///
@@ -432,6 +360,12 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Thank you — we read everything.'**
   String get feedbackThanks;
+
+  /// No description provided for @closingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Svānt — the light you tend.'**
+  String get closingLine;
 
   /// No description provided for @appVersion.
   ///

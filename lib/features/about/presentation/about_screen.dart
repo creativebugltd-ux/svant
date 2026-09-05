@@ -9,8 +9,8 @@ import '../../../core/l10n/locale_controller.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
-/// About Svānt — the meaning of the name, the inspiration, our values, how to
-/// get in touch, a feedback box, and the language switch.
+/// About Svānt — the name, why it was made, how to reach us, a feedback box,
+/// and the language switch.
 class AboutScreen extends ConsumerStatefulWidget {
   const AboutScreen({super.key});
 
@@ -66,10 +66,11 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final ink = theme.colorScheme.onSurface;
+    final gold = theme.colorScheme.primary;
     final l = L.of(context);
-    final activeCode = (ref.watch(localeProvider) ??
-            Localizations.localeOf(context))
-        .languageCode;
+    final activeCode =
+        (ref.watch(localeProvider) ?? Localizations.localeOf(context))
+            .languageCode;
 
     return Scaffold(
       appBar: AppBar(title: Text(l.aboutTitle)),
@@ -77,24 +78,24 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
         children: [
           Positioned.fill(child: SvantPattern(color: ink, opacity: 0.03)),
           ListView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+            padding: const EdgeInsets.fromLTRB(22, 14, 22, 44),
             children: [
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               Center(
                 child: SvantLockup(
                   axis: Axis.vertical,
-                  markSize: 64,
-                  fontSize: 34,
+                  markSize: 62,
+                  fontSize: 32,
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               Center(
                 child: Text(
-                  l.tagline,
-                  textAlign: TextAlign.center,
+                  l.nameGloss,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: ink.withValues(alpha: 0.65),
+                    color: ink.withValues(alpha: 0.6),
                     letterSpacing: 0.4,
+                    fontStyle: FontStyle.italic,
                   ),
                 ),
               ),
@@ -120,68 +121,65 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: 34),
 
+              // ---- The name ----
               _Section(
-                title: l.secMeaning,
+                title: l.secName,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('स्वान्त्',
-                        style: devanagariStyle(color: ink, fontSize: 30)),
-                    const SizedBox(height: 10),
-                    _Body(l.meaning1),
-                    _Body(l.meaning2),
-                    _Body(l.meaning3),
+                        style: devanagariStyle(color: ink, fontSize: 32)),
+                    const SizedBox(height: 12),
+                    _Body(l.name1),
+                    _Body(l.name2),
+                    _Body(l.name3),
+                    const SizedBox(height: 6),
+                    _Turn(lines: [l.name4, l.nameTurn1, l.nameTurn2]),
                   ],
                 ),
               ),
 
+              // ---- Why we made it ----
               _Section(
-                title: l.secInspiration,
+                title: l.secWhy,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _Body(l.inspiration1),
-                    _Body(l.inspiration2),
-                    _Body(l.inspiration3),
-                    _Body(l.inspiration4),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Text(
-                        l.inspirationClose,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          height: 1.6,
-                          fontStyle: FontStyle.italic,
-                          color: ink,
-                        ),
+                    _Body(l.why1),
+                    _Body(l.why2),
+                    _Body(l.why3),
+                    _Body(l.why4),
+                    const SizedBox(height: 4),
+                    Text(
+                      l.whyNoNoise,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        color: ink,
+                        height: 1.5,
                       ),
                     ),
+                    Text(
+                      l.whyNothingBetween,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        color: ink,
+                        height: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    _Body(l.why6),
                   ],
                 ),
               ),
 
+              // ---- Write to us ----
               _Section(
-                title: l.secValues,
-                child: Column(
-                  children: [
-                    _Value(SvantIconData.rooted, l.valRooted, l.valRootedDesc),
-                    _Value(SvantIconData.authentic, l.valAuthentic,
-                        l.valAuthenticDesc),
-                    _Value(SvantIconData.crafted, l.valCrafted, l.valCraftedDesc),
-                    _Value(SvantIconData.calm, l.valCalm, l.valCalmDesc),
-                    _Value(SvantIconData.forAll, l.valForAll, l.valForAllDesc),
-                  ],
-                ),
-              ),
-
-              _Section(
-                title: l.secContact,
+                title: l.secWrite,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _Lines([l.contact1, l.contact2, l.contact3, l.contact4]),
-                    const SizedBox(height: 6),
+                    _Body(l.writeIntro),
+                    const SizedBox(height: 4),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: TextButton.icon(
@@ -194,14 +192,15 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                 ),
               ),
 
+              // ---- Help it grow ----
               _Section(
-                title: l.secFeedback,
+                title: l.secGrow,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _Body(l.feedbackQuestion),
-                    _Lines([l.feedback1, l.feedback2, l.feedback3]),
-                    _Body(l.feedbackClose),
+                    _Body(l.growQuestion),
+                    _Lines([l.grow1, l.grow2, l.grow3]),
+                    _Body(l.growClose),
                     const SizedBox(height: 10),
                     TextField(
                       controller: _feedback,
@@ -222,12 +221,24 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                 ),
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 14),
+              Center(
+                child: Text(
+                  l.closingLine,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontStyle: FontStyle.italic,
+                    color: gold,
+                    height: 1.5,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 22),
               Center(
                 child: Text(
                   l.appVersion,
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: ink.withValues(alpha: 0.45),
+                    color: ink.withValues(alpha: 0.42),
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -240,49 +251,39 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
   }
 }
 
-class _Value extends StatelessWidget {
-  const _Value(this.icon, this.label, this.description);
+/// The reframe: a short emphasised line, then two lines that pivot inward.
+class _Turn extends StatelessWidget {
+  const _Turn({required this.lines});
 
-  final SvantIconData icon;
-  final String label;
-  final String description;
+  final List<String> lines;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Row(
+    final gold = theme.colorScheme.primary;
+    return Container(
+      margin: const EdgeInsets.only(top: 4, bottom: 4),
+      padding: const EdgeInsets.only(left: 14),
+      decoration: BoxDecoration(
+        border: Border(left: BorderSide(color: gold, width: 2)),
+      ),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: SvantIcon(icon, size: 22, color: theme.colorScheme.primary),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label.toUpperCase(),
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    fontSize: 11.5,
-                    letterSpacing: 1.4,
-                    color: theme.colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  description,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
-                    height: 1.5,
-                  ),
-                ),
-              ],
+          Text(
+            lines[0],
+            style: theme.textTheme.bodyLarge?.copyWith(
+              height: 1.55,
+              fontStyle: FontStyle.italic,
+              color: theme.colorScheme.onSurface,
             ),
           ),
+          const SizedBox(height: 6),
+          for (final line in lines.skip(1))
+            Text(
+              line,
+              style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
+            ),
         ],
       ),
     );
@@ -299,7 +300,7 @@ class _Section extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 30),
+      padding: const EdgeInsets.only(bottom: 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -330,7 +331,7 @@ class _Body extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Text(
         text,
         style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.62),
@@ -339,7 +340,7 @@ class _Body extends StatelessWidget {
   }
 }
 
-/// A tight stack of short lines, as in the source copy.
+/// A tight stack of short lines.
 class _Lines extends StatelessWidget {
   const _Lines(this.lines);
 
@@ -347,9 +348,9 @@ class _Lines extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5);
+    final style = Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.55);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [for (final line in lines) Text(line, style: style)],

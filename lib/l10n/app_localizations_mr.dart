@@ -10,10 +10,11 @@ class LMr extends L {
   LMr([String locale = 'mr']) : super(locale);
 
   @override
-  String get appName => 'स्वांत';
+  String get appName => 'स्वान्त';
 
   @override
-  String get tagline => 'रोज आपल्या अंतरीच्या प्रकाशाकडे परतणे';
+  String get tagline =>
+      'रोजचा स्वतःच्या अंतस्थ प्रकाशाकडे परतण्याचा प्रवास, स्वान्त सोबत';
 
   @override
   String get navLibrary => 'संग्रह';
@@ -31,7 +32,7 @@ class LMr extends L {
   String get libraryLoadError => 'संग्रह उघडता आला नाही.';
 
   @override
-  String get aboutTooltip => 'स्वांत विषयी';
+  String get aboutTooltip => 'स्वान्त विषयी';
 
   @override
   String get favouritesEmpty => 'कोणत्याही आरतीवरील हृदय दाबा, ती इथे राहील.';
@@ -46,7 +47,7 @@ class LMr extends L {
   String get notFound => 'सापडले नाही';
 
   @override
-  String get aboutTitle => 'स्वांत विषयी';
+  String get aboutTitle => 'स्वान्त विषयी';
 
   @override
   String get language => 'भाषा';
@@ -58,106 +59,68 @@ class LMr extends L {
   String get langMarathi => 'मराठी';
 
   @override
-  String get secMeaning => 'अर्थ';
+  String get nameGloss => 'स्वतःच्या अंतरीचे हृदय';
 
   @override
-  String get secInspiration => 'प्रेरणा';
+  String get secName => 'नाव';
 
   @override
-  String get secValues => 'स्वांतची मूल्ये';
+  String get secWhy => 'हे का बनवलं';
 
   @override
-  String get secContact => 'संपर्क';
+  String get secWrite => 'आम्हाला लिहा';
 
   @override
-  String get secFeedback => 'स्वांत अधिक चांगले करण्यास मदत करा';
+  String get secGrow => 'याला वाढू द्या';
 
   @override
-  String get meaning1 =>
-      'स्वांत म्हणजे अंतरीचे हृदय — अगदी आतला \'स्व\', मनातली ती जागा.';
+  String get name1 =>
+      'स्वान्त — \'स्व\' म्हणजे \'स्वतःचे\', आणि \'अन्त\' म्हणजे \'अगदी आतले\'.';
 
   @override
-  String get meaning2 =>
-      'तुलसीदासांच्या रामचरितमानसाच्या प्रारंभी या शब्दाचा सुंदर प्रतिध्वनी येतो — ते कथा सांगतात \'स्वान्तः सुखाय\', म्हणजे स्वतःच्या हृदयाच्या आनंदासाठी.';
+  String get name2 => 'तुमचा असा जो भाग फक्त तुमचाच आहे — तो.';
 
   @override
-  String get meaning3 =>
-      'हीच कल्पना स्वांतच्या केंद्रस्थानी आहे: साधना नेहमी बाहेर काहीतरी शोधण्याने सुरू होत नाही. कधी कधी ती आतमध्ये परतण्याने सुरू होते.';
+  String get name3 =>
+      'तुलसीदास \'रामचरितमानस\'च्या सुरुवातीलाच सांगतात की ही सगळी कथा त्यांनी \'स्वान्तः सुखाय\' — स्वतःच्या हृदयाच्या आनंदासाठी — रचली. शिकवण्यासाठी नाही. ऐकवण्यासाठी नाही. ती जवळ बाळगण्याच्या शांत सुखासाठी.';
 
   @override
-  String get meaning4 =>
-      'नावातील \'ā\' जाणीवपूर्वक ठेवला आहे, आणि आमच्या ओळखचिन्हात तो नेहमी सोन्याच्या रंगात असतो.';
+  String get name4 => 'हेच तर सगळं आहे.';
 
   @override
-  String get inspiration1 => 'आरती म्हणजे प्रकाशाचे अर्पण.';
+  String get nameTurn1 => 'साधना नेहमी बाहेर हात पसरण्याने सुरू होत नाही.';
 
   @override
-  String get inspiration2 =>
-      'रोज संध्याकाळी देवासमोर एक छोटीशी ज्योत उजळली जाते. पण या कृतीत आणखी खोल अर्थ आहे: जो प्रकाश आपण बाहेर अर्पण करतो, तोच प्रकाश आपण आतही जपत असतो.';
+  String get nameTurn2 => 'कधी ती आत वळून पाहण्याने सुरू होते.';
 
   @override
-  String get inspiration3 => 'त्या साधनेकडे परतण्याची जागा म्हणजे स्वांत.';
+  String get why1 =>
+      'दर संध्याकाळी देवासमोर एक ज्योत उचलून ओवाळली जाते — आरती, प्रकाशाचं अर्पण. ही कृती एक साधी गोष्ट सांगते: जो प्रकाश तुम्ही बाहेर अर्पण करता, तोच प्रकाश तुम्ही आत जपता.';
 
   @override
-  String get inspiration4 =>
-      'सनातन परंपरेतील आरत्या, स्तोत्रे आणि मंत्र — त्यांचे अर्थ, उच्चार आणि कथा, तसेच सणांच्या वर्षचक्रासह हे एकत्र आणते.';
+  String get why2 =>
+      'कुठेतरी वाटेत हे शब्द दुरावले. पुस्तकांत विखुरलेले, अर्धवट आठवणारे, जाहिराती आणि सूचनांच्या गर्दीखाली दबलेले.';
 
   @override
-  String get inspirationNoNoise => 'गोंगाट नाही.';
+  String get why3 => '\'स्वान्त्\' म्हणजे ते शब्द पुन्हा हाताशी आणण्याची जागा.';
 
   @override
-  String get inspirationNoAds =>
-      'तुमच्या आणि प्रार्थनेच्या मध्ये जाहिरात नाही.';
+  String get why4 =>
+      'परंपरेतील आरत्या, स्तोत्रे आणि मंत्र — त्यांच्या अर्थासह, त्यांच्या नादासह, त्यांमागील कथांसह — सण-उत्सवांच्या वर्षचक्राशी जोडलेले.';
 
   @override
-  String get inspiration6 =>
-      'फक्त शब्द, अर्थ आणि साधना — रोज परत येणे सोपे व्हावे म्हणून.';
+  String get whyNoNoise => 'गोंगाट नाही.';
 
   @override
-  String get inspirationClose =>
-      'स्वांत म्हणजे तुम्ही जपत असलेला अंतरीचा प्रकाश.';
+  String get whyNothingBetween =>
+      'तुमच्या आणि प्रार्थनेच्या मध्ये काहीही नाही.';
 
   @override
-  String get valRooted => 'रुजलेले';
+  String get why6 => 'फक्त शब्द, आणि त्यांच्याकडे पुन्हा पुन्हा परतण्याची सवय.';
 
   @override
-  String get valRootedDesc => 'परंपरेत रुजलेले, भूतकाळात अडकलेले नाही.';
-
-  @override
-  String get valAuthentic => 'अस्सल';
-
-  @override
-  String get valAuthenticDesc => 'स्पष्ट बोलणे. दावे नाहीत, आव नाही.';
-
-  @override
-  String get valCrafted => 'घडवलेले';
-
-  @override
-  String get valCraftedDesc => 'साहित्य, बारकावा आणि अर्थ.';
-
-  @override
-  String get valCalm => 'शांत';
-
-  @override
-  String get valCalmDesc => 'शांत आत्मविश्वास. खोल, कर्कश नाही.';
-
-  @override
-  String get valForAll => 'सर्वांसाठी';
-
-  @override
-  String get valForAllDesc => 'आजच्या साधकासाठी. जगासाठी.';
-
-  @override
-  String get contact1 => 'एखाद्या मजकुरातील दुरुस्ती.';
-
-  @override
-  String get contact2 => 'एखादा प्रश्न.';
-
-  @override
-  String get contact3 => 'भागीदारीची कल्पना.';
-
-  @override
-  String get contact4 => 'किंवा आम्हाला कळावे असे तुम्हाला वाटणारे काहीही.';
+  String get writeIntro =>
+      'चुकलेली एखादी ओळ. एखादा प्रश्न. एखादी कल्पना. आम्हाला माहीत असावी अशी एखादी गोष्ट.';
 
   @override
   String contactFallback(String email) {
@@ -165,19 +128,19 @@ class LMr extends L {
   }
 
   @override
-  String get feedbackQuestion => 'इथे तुम्हाला काय पाहायला आवडेल?';
+  String get growQuestion => 'काय राहून गेलंय?';
 
   @override
-  String get feedback1 => 'आम्ही जोडावा असा एखादा मजकूर?';
+  String get grow1 => 'तुम्ही सतत शोधत असलेला एखादा मजकूर.';
 
   @override
-  String get feedback2 => 'स्पष्ट नसलेले काहीतरी?';
+  String get grow2 => 'स्पष्ट नसलेला एखादा शब्द.';
 
   @override
-  String get feedback3 => 'तुमची साधना सोपी करणारी एखादी सुविधा?';
+  String get grow3 => 'साधना टिकवणं सोपं करेल अशी एखादी गोष्ट.';
 
   @override
-  String get feedbackClose => 'आम्हाला सांगा. आम्ही सगळे वाचतो.';
+  String get growClose => 'आम्हाला सांगा — आम्ही सगळं वाचतो.';
 
   @override
   String get feedbackHint => 'तुमचा संदेश…';
@@ -186,8 +149,11 @@ class LMr extends L {
   String get sendButton => 'पाठवा';
 
   @override
-  String get feedbackThanks => 'धन्यवाद — आम्ही सगळे वाचतो.';
+  String get feedbackThanks => 'धन्यवाद — आम्ही सगळं वाचतो.';
 
   @override
-  String get appVersion => 'स्वांत · v1.0.0';
+  String get closingLine => 'स्वान्त — तुम्ही जपत असलेला प्रकाश.';
+
+  @override
+  String get appVersion => 'स्वान्त · v1.0.0';
 }

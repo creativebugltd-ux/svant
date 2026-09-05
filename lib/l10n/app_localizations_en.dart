@@ -13,7 +13,8 @@ class LEn extends L {
   String get appName => 'Svānt';
 
   @override
-  String get tagline => 'a daily return to your own inner light';
+  String get tagline =>
+      'a daily journey back to your own inner light, with Svānt';
 
   @override
   String get navLibrary => 'Library';
@@ -58,104 +59,67 @@ class LEn extends L {
   String get langMarathi => 'मराठी';
 
   @override
-  String get secMeaning => 'The meaning';
+  String get nameGloss => 'one\'s own inner heart';
 
   @override
-  String get secInspiration => 'The inspiration';
+  String get secName => 'The name';
 
   @override
-  String get secValues => 'What Svānt stands for';
+  String get secWhy => 'Why we made it';
 
   @override
-  String get secContact => 'Get in touch';
+  String get secWrite => 'Write to us';
 
   @override
-  String get secFeedback => 'Help make Svānt better';
+  String get secGrow => 'Help it grow';
 
   @override
-  String get meaning1 =>
-      'Svānt speaks to the inner heart — the inmost self, the place within.';
+  String get name1 =>
+      'svānta — from sva, \'one\'s own\', and anta, \'the innermost\'.';
 
   @override
-  String get meaning2 =>
-      'There is a beautiful echo of the word in the opening of Tulsidas\'s Rāmcaritmānas, where he describes telling the story svāntaḥ sukhāya — for the joy of his own heart.';
+  String get name2 => 'The part of you that is only yours.';
 
   @override
-  String get meaning3 =>
-      'That idea sits at the heart of Svānt: practice does not always begin with seeking something outside ourselves. Sometimes it begins by returning within.';
+  String get name3 =>
+      'Tulsidas opens the Rāmcaritmānas by saying he tells the whole story svāntaḥ sukhāya — for the joy of his own heart. Not to teach. Not to be heard. For the quiet pleasure of holding it close.';
 
   @override
-  String get meaning4 =>
-      'The ā is deliberately retained in the name, and in our identity it is always set in gold.';
+  String get name4 => 'That is the whole idea.';
 
   @override
-  String get inspiration1 => 'Aarti is an offering of light.';
+  String get nameTurn1 => 'Practice doesn\'t always begin by reaching outward.';
 
   @override
-  String get inspiration2 =>
-      'Every evening, a small flame is lifted before the divine. But the gesture points to something deeper too: the light we offer outward is also a light we tend within.';
+  String get nameTurn2 => 'Sometimes it begins by turning in.';
 
   @override
-  String get inspiration3 => 'Svānt is a place to return to that practice.';
+  String get why1 =>
+      'Every evening, a flame is lifted and circled before the divine — the aarti, an offering of light. The gesture says something simple: the light you carry outward is the light you keep within.';
 
   @override
-  String get inspiration4 =>
-      'It brings together the aartis, stotras and mantras of the Sanātana tradition, with their meanings, pronunciations and stories, alongside the rhythm of the festival year.';
+  String get why2 =>
+      'Somewhere along the way, the words got harder to reach. Scattered across books, half-remembered, buried under pop-ups and paywalls and things asking for your attention.';
 
   @override
-  String get inspirationNoNoise => 'No noise.';
+  String get why3 => 'Svānt is a place to put them back within reach.';
 
   @override
-  String get inspirationNoAds => 'No advertising between you and the prayer.';
+  String get why4 =>
+      'The aartis, stotras and mantras of the tradition — with their meanings, their sound, the stories behind them — set to the turning of the festival year.';
 
   @override
-  String get inspiration6 =>
-      'Just the words, the meaning and the practice — made easier to return to, every day.';
+  String get whyNoNoise => 'No noise.';
 
   @override
-  String get inspirationClose => 'Svānt is the inner light you tend.';
+  String get whyNothingBetween => 'Nothing between you and the prayer.';
 
   @override
-  String get valRooted => 'Rooted';
+  String get why6 => 'Just the words, and the practice of returning to them.';
 
   @override
-  String get valRootedDesc => 'In tradition, not trapped by nostalgia.';
-
-  @override
-  String get valAuthentic => 'Authentic';
-
-  @override
-  String get valAuthenticDesc => 'Plain-spoken. No claims, no pretense.';
-
-  @override
-  String get valCrafted => 'Crafted';
-
-  @override
-  String get valCraftedDesc => 'Material, detail and meaning.';
-
-  @override
-  String get valCalm => 'Calm';
-
-  @override
-  String get valCalmDesc => 'Quiet confidence. Deep, not loud.';
-
-  @override
-  String get valForAll => 'For all';
-
-  @override
-  String get valForAllDesc => 'For today\'s seeker. For the world.';
-
-  @override
-  String get contact1 => 'A correction to a text.';
-
-  @override
-  String get contact2 => 'A question.';
-
-  @override
-  String get contact3 => 'A partnership idea.';
-
-  @override
-  String get contact4 => 'Or simply something you think we should know.';
+  String get writeIntro =>
+      'A line that\'s wrong. A question. An idea. Something you think we should know.';
 
   @override
   String contactFallback(String email) {
@@ -163,19 +127,19 @@ class LEn extends L {
   }
 
   @override
-  String get feedbackQuestion => 'What would you like to see here?';
+  String get growQuestion => 'What\'s missing?';
 
   @override
-  String get feedback1 => 'A text you want us to add?';
+  String get grow1 => 'A text you keep looking for.';
 
   @override
-  String get feedback2 => 'Something that isn\'t clear?';
+  String get grow2 => 'A word that isn\'t clear.';
 
   @override
-  String get feedback3 => 'A feature that would make your practice easier?';
+  String get grow3 => 'Something that would make the practice easier to keep.';
 
   @override
-  String get feedbackClose => 'Tell us. We read everything.';
+  String get growClose => 'Tell us — we read everything.';
 
   @override
   String get feedbackHint => 'Your message…';
@@ -185,6 +149,9 @@ class LEn extends L {
 
   @override
   String get feedbackThanks => 'Thank you — we read everything.';
+
+  @override
+  String get closingLine => 'Svānt — the light you tend.';
 
   @override
   String get appVersion => 'Svānt · v1.0.0';
