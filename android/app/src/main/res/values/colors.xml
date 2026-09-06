@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Pre-dawn ground — the Svānt opening screen colour. -->
-    <color name="svant_predawn">#141009</color>
+    <!-- Dīpa ground — the Svānt opening screen colour; the cold-start window
+         background matches it so there is no flash into the splash. -->
+    <color name="svant_predawn">#0A0806</color>
 </resources>
