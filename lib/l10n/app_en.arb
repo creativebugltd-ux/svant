@@ -49,15 +49,5 @@
   "feedbackThanks": "Thank you — we read every message.",
 
   "closingLine": "The light you tend within.",
-  "appVersion": "Svānt · v1.0.0",
-
-  "panchangMonthPaksha": "{month}, {paksha}",
-  "@panchangMonthPaksha": {
-    "placeholders": {
-      "month": { "type": "String" },
-      "paksha": { "type": "String" }
-    }
-  },
-  "pakshaShukla": "Shukla paksha",
-  "pakshaKrishna": "Krishna paksha"
+  "appVersion": "Svānt · v1.0.0"
 }

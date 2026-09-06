@@ -46,9 +46,5 @@
   "feedbackThanks": "धन्यवाद — आम्ही आपला प्रत्येक अभिप्राय वाचतो.",
 
   "closingLine": "अंतरी जपलेला प्रकाश.",
-  "appVersion": "स्वान्त · v1.0.0",
-
-  "panchangMonthPaksha": "{month}, {paksha}",
-  "pakshaShukla": "शुक्ल पक्ष",
-  "pakshaKrishna": "कृष्ण पक्ष"
+  "appVersion": "स्वान्त · v1.0.0"
 }

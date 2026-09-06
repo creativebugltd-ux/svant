@@ -131,15 +131,4 @@ class LMr extends L {
 
   @override
   String get appVersion => 'स्वान्त · v1.0.0';
-
-  @override
-  String panchangMonthPaksha(String month, String paksha) {
-    return '$month, $paksha';
-  }
-
-  @override
-  String get pakshaShukla => 'शुक्ल पक्ष';
-
-  @override
-  String get pakshaKrishna => 'कृष्ण पक्ष';
 }

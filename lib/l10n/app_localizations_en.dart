@@ -131,15 +131,4 @@ class LEn extends L {
 
   @override
   String get appVersion => 'Svānt · v1.0.0';
-
-  @override
-  String panchangMonthPaksha(String month, String paksha) {
-    return '$month, $paksha';
-  }
-
-  @override
-  String get pakshaShukla => 'Shukla paksha';
-
-  @override
-  String get pakshaKrishna => 'Krishna paksha';
 }

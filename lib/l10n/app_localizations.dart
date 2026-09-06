@@ -318,24 +318,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Svānt · v1.0.0'**
   String get appVersion;
-
-  /// No description provided for @panchangMonthPaksha.
-  ///
-  /// In en, this message translates to:
-  /// **'{month}, {paksha}'**
-  String panchangMonthPaksha(String month, String paksha);
-
-  /// No description provided for @pakshaShukla.
-  ///
-  /// In en, this message translates to:
-  /// **'Shukla paksha'**
-  String get pakshaShukla;
-
-  /// No description provided for @pakshaKrishna.
-  ///
-  /// In en, this message translates to:
-  /// **'Krishna paksha'**
-  String get pakshaKrishna;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
