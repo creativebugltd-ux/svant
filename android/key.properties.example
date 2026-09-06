@@ -1,0 +1,16 @@
+# Copy this file to  android/key.properties  and fill in your real values.
+# key.properties is git-ignored — NEVER commit it or the keystore itself.
+#
+# Create the upload keystore first (one time), from the project root:
+#
+#   keytool -genkey -v -keystore %USERPROFILE%\svant-upload.jks ^
+#     -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+#
+# (macOS/Linux: use  $HOME/svant-upload.jks  and  \  line continuations)
+#
+# Then set storeFile below to the ABSOLUTE path of that .jks file.
+
+storePassword=your-keystore-password
+keyPassword=your-key-password
+keyAlias=upload
+storeFile=C:\\Users\\Vish\\svant-upload.jks
