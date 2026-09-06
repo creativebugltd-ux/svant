@@ -1,5 +1,5 @@
 name: svant
-description: "Svānt - daily practice and living tradition"
+description: "svānt - daily practice and living tradition"
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -33,3 +33,4 @@ flutter:
   assets:
     - assets/data/aartis.json
     - assets/data/panchang.json
+    - assets/images/splash_himalaya.png

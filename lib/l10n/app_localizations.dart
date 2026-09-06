@@ -100,7 +100,7 @@ abstract class L {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Svānt'**
+  /// **'svānt'**
   String get appName;
 
   /// No description provided for @tagline.
@@ -142,7 +142,7 @@ abstract class L {
   /// No description provided for @aboutTooltip.
   ///
   /// In en, this message translates to:
-  /// **'About Svānt'**
+  /// **'About svānt'**
   String get aboutTooltip;
 
   /// No description provided for @favouritesEmpty.
@@ -172,7 +172,7 @@ abstract class L {
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:
-  /// **'About Svānt'**
+  /// **'About svānt'**
   String get aboutTitle;
 
   /// No description provided for @language.
@@ -208,7 +208,7 @@ abstract class L {
   /// No description provided for @name1.
   ///
   /// In en, this message translates to:
-  /// **'Svānt joins sva (स्व) — “one’s own” — and anta (अन्त) — “the innermost”: the most sacred part of our inner self. It is a word that speaks straight to the core within, to the most peaceful part of who we are.'**
+  /// **'svānt joins sva (स्व) — “one’s own” — and anta (अन्त) — “the innermost”: the most sacred part of our inner self. It is a word that speaks straight to the core within, to the most peaceful part of who we are.'**
   String get name1;
 
   /// No description provided for @name2.
@@ -220,7 +220,7 @@ abstract class L {
   /// No description provided for @nameTurn1.
   ///
   /// In en, this message translates to:
-  /// **'This is the heart of Svānt.'**
+  /// **'This is the heart of svānt.'**
   String get nameTurn1;
 
   /// No description provided for @nameTurn2.
@@ -262,7 +262,7 @@ abstract class L {
   /// No description provided for @why5.
   ///
   /// In en, this message translates to:
-  /// **'Svānt is an attempt to bring yourself back to those traditions and values. To keep the aartis, stotras and mantras of the tradition — with their meaning, their context and the stories behind them — simply within reach. That is the whole intent.'**
+  /// **'svānt is an attempt to bring yourself back to those traditions and values. To keep the aartis, stotras and mantras of the tradition — with their meaning, their context and the stories behind them — simply within reach. That is the whole intent.'**
   String get why5;
 
   /// No description provided for @secComing.
@@ -274,7 +274,7 @@ abstract class L {
   /// No description provided for @coming1.
   ///
   /// In en, this message translates to:
-  /// **'Svānt is still new, and growing slowly. New texts, deeper meaning and commentary, rites and observances, recitations you can simply listen to, and much more — all of it is on the way.'**
+  /// **'svānt is still new, and growing slowly. New texts, deeper meaning and commentary, rites and observances, recitations you can simply listen to, and much more — all of it is on the way.'**
   String get coming1;
 
   /// No description provided for @coming2.
@@ -316,7 +316,7 @@ abstract class L {
   /// No description provided for @appVersion.
   ///
   /// In en, this message translates to:
-  /// **'Svānt · v1.0.0'**
+  /// **'svānt · v1.0.0'**
   String get appVersion;
 }
 

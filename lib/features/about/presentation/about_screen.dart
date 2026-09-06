@@ -28,7 +28,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
     super.dispose();
   }
 
-  Future<void> _mail({String subject = 'Svant', String body = ''}) async {
+  Future<void> _mail({String subject = 'svānt', String body = ''}) async {
     final uri = Uri(
       scheme: 'mailto',
       path: _contactEmail,
@@ -52,7 +52,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
   Future<void> _sendFeedback() async {
     final text = _feedback.text.trim();
     if (text.isEmpty) return;
-    await _mail(subject: 'Svant — a suggestion', body: text);
+    await _mail(subject: 'svānt — a suggestion', body: text);
     if (mounted) {
       _feedback.clear();
       FocusScope.of(context).unfocus();

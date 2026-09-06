@@ -10,7 +10,7 @@ class LEn extends L {
   LEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Svānt';
+  String get appName => 'svānt';
 
   @override
   String get tagline => 'The light you tend within.';
@@ -31,7 +31,7 @@ class LEn extends L {
   String get libraryLoadError => 'Could not load the library.';
 
   @override
-  String get aboutTooltip => 'About Svānt';
+  String get aboutTooltip => 'About svānt';
 
   @override
   String get favouritesEmpty => 'Tap the heart on any aarti to keep it here.';
@@ -46,7 +46,7 @@ class LEn extends L {
   String get notFound => 'Not found';
 
   @override
-  String get aboutTitle => 'About Svānt';
+  String get aboutTitle => 'About svānt';
 
   @override
   String get language => 'Language';
@@ -65,14 +65,14 @@ class LEn extends L {
 
   @override
   String get name1 =>
-      'Svānt joins sva (स्व) — “one’s own” — and anta (अन्त) — “the innermost”: the most sacred part of our inner self. It is a word that speaks straight to the core within, to the most peaceful part of who we are.';
+      'svānt joins sva (स्व) — “one’s own” — and anta (अन्त) — “the innermost”: the most sacred part of our inner self. It is a word that speaks straight to the core within, to the most peaceful part of who we are.';
 
   @override
   String get name2 =>
       'There is a beautiful mention of it at the opening of Tulsidas’s Rāmcaritmānas: he says he tells the divine story of Lord Rama for svāntaḥ sukhāya (स्वान्तः सुखाय) — for the joy of his own inner self.';
 
   @override
-  String get nameTurn1 => 'This is the heart of Svānt.';
+  String get nameTurn1 => 'This is the heart of svānt.';
 
   @override
   String get nameTurn2 =>
@@ -99,14 +99,14 @@ class LEn extends L {
 
   @override
   String get why5 =>
-      'Svānt is an attempt to bring yourself back to those traditions and values. To keep the aartis, stotras and mantras of the tradition — with their meaning, their context and the stories behind them — simply within reach. That is the whole intent.';
+      'svānt is an attempt to bring yourself back to those traditions and values. To keep the aartis, stotras and mantras of the tradition — with their meaning, their context and the stories behind them — simply within reach. That is the whole intent.';
 
   @override
   String get secComing => 'What’s coming';
 
   @override
   String get coming1 =>
-      'Svānt is still new, and growing slowly. New texts, deeper meaning and commentary, rites and observances, recitations you can simply listen to, and much more — all of it is on the way.';
+      'svānt is still new, and growing slowly. New texts, deeper meaning and commentary, rites and observances, recitations you can simply listen to, and much more — all of it is on the way.';
 
   @override
   String get coming2 =>
@@ -130,5 +130,5 @@ class LEn extends L {
   String get closingLine => 'The light you tend within.';
 
   @override
-  String get appVersion => 'Svānt · v1.0.0';
+  String get appVersion => 'svānt · v1.0.0';
 }

@@ -126,7 +126,7 @@ class SvantWordmark extends StatelessWidget {
       height: 1.0,
     );
     return Semantics(
-      label: 'Svānt',
+      label: 'svānt',
       child: Text.rich(
         TextSpan(
           children: [

@@ -1,11 +1,11 @@
 {
-    "name": "Svānt",
-    "short_name": "Svānt",
+    "name": "svānt",
+    "short_name": "svānt",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#F3EDDE",
+    "background_color": "#0F111A",
     "theme_color": "#B0742A",
-    "description": "Svānt - daily practice and living tradition",
+    "description": "svānt - daily practice and living tradition",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

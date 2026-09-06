@@ -3,13 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/brand/svant_brand.dart';
-import '../../../core/brand/svant_pattern.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
-/// The opening screen — "Dīpa": everything is darkness except one flame. A warm
-/// ember kindles behind the mark, a bright wick glows beneath it, the wordmark
-/// rises, then the whole scene dissolves into the landing page. Tap to skip.
+/// The opening screen — "Himalayā": an alpine sunset photograph
+/// (`assets/images/splash_himalaya.png`) drifts in slowly, the mark kindles
+/// over it, the wordmark rises, then the scene dissolves into the landing page.
+/// Tap anywhere to skip.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -20,7 +20,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c;
-  late final Animation<double> _scene; // ember + wick kindling
+  late final Animation<double> _scene; // backdrop settle
   late final Animation<double> _markIn;
   late final Animation<double> _markScale;
   late final Animation<double> _wordIn;
@@ -37,7 +37,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _scene = CurvedAnimation(
       parent: _c,
-      curve: const Interval(0.0, 0.62, curve: Curves.easeOutCubic),
+      curve: const Interval(0.0, 1.0, curve: Curves.easeOutSine),
     );
     _markIn = CurvedAnimation(
       parent: _c,
@@ -96,17 +96,25 @@ class _SplashScreenState extends State<SplashScreen>
             animation: _c,
             builder: (context, _) {
               return Stack(
+                fit: StackFit.expand,
                 children: [
-                  Positioned.fill(
-                    child: CustomPaint(
-                      painter: _DipaPainter(_scene.value),
+                  // Alpine sunset, drifting in.
+                  Transform.scale(
+                    scale: 1.06 - 0.06 * _scene.value,
+                    child: Image.asset(
+                      'assets/images/splash_himalaya.png',
+                      fit: BoxFit.cover,
+                      alignment: Alignment.center,
                     ),
                   ),
-                  const Positioned.fill(
-                    child: SvantPattern(
-                      color: SvantColors.predawnGold,
-                      opacity: 0.028,
-                      tile: 82,
+                  // A light scrim so the wordmark reads on any device crop.
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.center,
+                        colors: [Color(0x33000000), Color(0x00000000)],
+                      ),
                     ),
                   ),
                   Align(
@@ -127,23 +135,26 @@ class _SplashScreenState extends State<SplashScreen>
                           child: Transform.translate(
                             offset: Offset(0, (1 - _wordIn.value) * 12),
                             child: const SvantWordmark(
-                              fontSize: 42,
+                              fontSize: 44,
                               inkColor: _wordmarkInk,
-                              goldColor: SvantColors.predawnGold,
+                              goldColor: _wordmarkGold,
                             ),
                           ),
                         ),
                         const SizedBox(height: 18),
                         Opacity(
-                          opacity: _tagIn.value * 0.88,
+                          opacity: _tagIn.value * 0.9,
                           child: Text(
                             L.of(context).tagline,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: _wordmarkInk.withValues(alpha: 0.62),
+                              color: _wordmarkInk.withValues(alpha: 0.82),
                               fontSize: 13.5,
                               letterSpacing: 0.7,
                               height: 1.4,
+                              shadows: const [
+                                Shadow(color: Color(0x99000000), blurRadius: 12),
+                              ],
                               fontFamilyFallback: devanagariFallback,
                             ),
                           ),
@@ -161,10 +172,11 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-const _ground = Color(0xFF0A0806);
-const _wordmarkInk = Color(0xFFEBDFC6);
+const _ground = Color(0xFF0E1018);
+const _wordmarkInk = Color(0xFFF4ECDC);
+const _wordmarkGold = Color(0xFFEBB765);
 
-/// The mark with a warm ember bloom behind it — the flame's core.
+/// The mark with a warm bloom behind it, so the gold lifts off the photo.
 class _GlowMark extends StatelessWidget {
   const _GlowMark({required this.glow});
 
@@ -177,93 +189,18 @@ class _GlowMark extends StatelessWidget {
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFF0B65C).withValues(alpha: 0.34 * glow),
-            blurRadius: 66,
-            spreadRadius: 10,
+            color: const Color(0xFFF0B65C).withValues(alpha: 0.30 * glow),
+            blurRadius: 60,
+            spreadRadius: 8,
           ),
           BoxShadow(
-            color: const Color(0xFFFFE0AE).withValues(alpha: 0.12 * glow),
-            blurRadius: 26,
-            spreadRadius: 2,
+            color: const Color(0xFF000000).withValues(alpha: 0.28 * glow),
+            blurRadius: 34,
+            spreadRadius: 0,
           ),
         ],
       ),
-      child: const SvantMark(size: 116, color: SvantColors.predawnGold),
+      child: const SvantMark(size: 118, color: _wordmarkGold),
     );
   }
-}
-
-/// "Dīpa" — a near-black room, a tall warm ember behind the mark, a bright wick
-/// beneath it, and a soft vignette closing the corners. [t] runs 0→1 as the
-/// flame kindles.
-class _DipaPainter extends CustomPainter {
-  _DipaPainter(this.t);
-
-  final double t;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final rect = Offset.zero & size;
-
-    // The room.
-    canvas.drawRect(rect, Paint()..color = _ground);
-
-    // The ember — a tall bloom centred on the mark, kindling with t.
-    final cx = w / 2;
-    final cy = h * 0.40;
-    canvas.save();
-    canvas.translate(cx, cy);
-    canvas.scale(1.0, 1.55);
-    final emberR = w * 0.44;
-    canvas.drawCircle(
-      Offset.zero,
-      emberR,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            const Color(0xFFFFE4BC).withValues(alpha: 0.42 * t),
-            const Color(0xFFE7973B).withValues(alpha: 0.32 * t),
-            const Color(0xFFB0742A).withValues(alpha: 0.09 * t),
-            const Color(0x00B0742A),
-          ],
-          stops: const [0.0, 0.30, 0.62, 1.0],
-        ).createShader(Rect.fromCircle(center: Offset.zero, radius: emberR))
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
-    );
-    canvas.restore();
-
-    // The wick — a small bright glow just below the mark.
-    canvas.save();
-    canvas.translate(cx, cy + h * 0.055);
-    canvas.scale(1.0, 1.9);
-    canvas.drawCircle(
-      Offset.zero,
-      w * 0.05,
-      Paint()
-        ..color = const Color(0xFFFFF1D6).withValues(alpha: 0.68 * t)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
-    );
-    canvas.restore();
-
-    // Vignette — present from the first frame, deepening slightly as it settles.
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(0, -0.12),
-          radius: 1.15,
-          colors: [
-            const Color(0x00000000),
-            const Color(0x00000000),
-            Color(0xFF000000).withValues(alpha: 0.42 + 0.20 * t),
-          ],
-          stops: const [0.0, 0.55, 1.0],
-        ).createShader(rect),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_DipaPainter old) => old.t != t;
 }

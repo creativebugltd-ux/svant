@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "Svānt",
+  "appName": "svānt",
   "tagline": "The light you tend within.",
 
   "navLibrary": "Library",
@@ -9,7 +9,7 @@
   "searchHint": "Search aartis, deities…",
   "noMatches": "No matches",
   "libraryLoadError": "Could not load the library.",
-  "aboutTooltip": "About Svānt",
+  "aboutTooltip": "About svānt",
 
   "favouritesEmpty": "Tap the heart on any aarti to keep it here.",
 
@@ -17,16 +17,16 @@
   "removeFavourite": "Remove from favourites",
   "notFound": "Not found",
 
-  "aboutTitle": "About Svānt",
+  "aboutTitle": "About svānt",
   "language": "Language",
   "langEnglish": "English",
   "langMarathi": "मराठी",
 
   "secName": "The name",
   "nameHead": "स्वान्त",
-  "name1": "Svānt joins sva (स्व) — “one’s own” — and anta (अन्त) — “the innermost”: the most sacred part of our inner self. It is a word that speaks straight to the core within, to the most peaceful part of who we are.",
+  "name1": "svānt joins sva (स्व) — “one’s own” — and anta (अन्त) — “the innermost”: the most sacred part of our inner self. It is a word that speaks straight to the core within, to the most peaceful part of who we are.",
   "name2": "There is a beautiful mention of it at the opening of Tulsidas’s Rāmcaritmānas: he says he tells the divine story of Lord Rama for svāntaḥ sukhāya (स्वान्तः सुखाय) — for the joy of his own inner self.",
-  "nameTurn1": "This is the heart of Svānt.",
+  "nameTurn1": "This is the heart of svānt.",
   "nameTurn2": "The joy of the inner self is not always found by seeking outside. Sometimes it comes by turning within.",
 
   "secWhy": "Why it exists",
@@ -34,10 +34,10 @@
   "why2": "The aarti heard at home every morning.\nA śloka learnt by heart as a child.\nA tale from the Puranas, told by your grandmother in the shrine room.\nA mantra or a chant that returns on its own when a festival comes around.",
   "why3": "Time moves on. Life grows hurried.\nAnd slowly these things drift away.",
   "why4": "They do not disappear —\nit just becomes a little harder, in everyday life, to reach them.",
-  "why5": "Svānt is an attempt to bring yourself back to those traditions and values. To keep the aartis, stotras and mantras of the tradition — with their meaning, their context and the stories behind them — simply within reach. That is the whole intent.",
+  "why5": "svānt is an attempt to bring yourself back to those traditions and values. To keep the aartis, stotras and mantras of the tradition — with their meaning, their context and the stories behind them — simply within reach. That is the whole intent.",
 
   "secComing": "What’s coming",
-  "coming1": "Svānt is still new, and growing slowly. New texts, deeper meaning and commentary, rites and observances, recitations you can simply listen to, and much more — all of it is on the way.",
+  "coming1": "svānt is still new, and growing slowly. New texts, deeper meaning and commentary, rites and observances, recitations you can simply listen to, and much more — all of it is on the way.",
   "coming2": "If something is missing, unclear, or wrong — please tell us. We read every message you send.",
 
   "contactFallback": "Write to us at {email}",
@@ -49,5 +49,5 @@
   "feedbackThanks": "Thank you — we read every message.",
 
   "closingLine": "The light you tend within.",
-  "appVersion": "Svānt · v1.0.0"
+  "appVersion": "svānt · v1.0.0"
 }
