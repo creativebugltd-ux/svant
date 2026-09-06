@@ -188,7 +188,9 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                   l.closingLine,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.titleMedium?.copyWith(
-                    fontStyle: FontStyle.italic,
+                    fontStyle: _hasDevanagari(l.closingLine)
+                        ? FontStyle.normal
+                        : FontStyle.italic,
                     color: gold,
                     height: 1.5,
                   ),
@@ -235,7 +237,11 @@ class _Turn extends StatelessWidget {
             lines[0],
             style: theme.textTheme.bodyLarge?.copyWith(
               height: 1.55,
-              fontStyle: FontStyle.italic,
+              fontStyle: _hasDevanagari(lines[0])
+                  ? FontStyle.normal
+                  : FontStyle.italic,
+              fontWeight:
+                  _hasDevanagari(lines[0]) ? FontWeight.w500 : FontWeight.w400,
               color: theme.colorScheme.onSurface,
             ),
           ),
@@ -260,16 +266,17 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final dv = _hasDevanagari(title);
     return Padding(
       padding: const EdgeInsets.only(bottom: 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            title.toUpperCase(),
+            dv ? title : title.toUpperCase(),
             style: theme.textTheme.labelLarge?.copyWith(
-              fontSize: 12,
-              letterSpacing: 1.6,
+              fontSize: dv ? 14 : 12,
+              letterSpacing: dv ? 0.2 : 1.6,
               color: theme.colorScheme.primary,
             ),
           ),
@@ -318,3 +325,6 @@ class _Verse extends StatelessWidget {
     );
   }
 }
+
+bool _hasDevanagari(String s) =>
+    s.runes.any((r) => r >= 0x0900 && r <= 0x097F);

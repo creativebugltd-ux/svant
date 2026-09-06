@@ -25,6 +25,36 @@ class AppPalette {
   static const accentDark = Color(0xFFD89A4C);
 }
 
+/// The single Devanagari face for the whole app — Tiro Devanagari Marathi.
+/// Every Latin text style falls back to this for Devanagari codepoints, so
+/// Marathi UI text renders in one hand everywhere (app bars, nav, hints,
+/// section headers, body, the closing line) — matching aarti content.
+final List<String> devanagariFallback = [
+  GoogleFonts.tiroDevanagariMarathi().fontFamily!,
+];
+
+TextStyle? _dv(TextStyle? s) =>
+    s?.copyWith(fontFamilyFallback: devanagariFallback);
+
+/// Add the Devanagari fallback to every slot of a text theme.
+TextTheme _withDevanagariFallback(TextTheme t) => TextTheme(
+      displayLarge: _dv(t.displayLarge),
+      displayMedium: _dv(t.displayMedium),
+      displaySmall: _dv(t.displaySmall),
+      headlineLarge: _dv(t.headlineLarge),
+      headlineMedium: _dv(t.headlineMedium),
+      headlineSmall: _dv(t.headlineSmall),
+      titleLarge: _dv(t.titleLarge),
+      titleMedium: _dv(t.titleMedium),
+      titleSmall: _dv(t.titleSmall),
+      bodyLarge: _dv(t.bodyLarge),
+      bodyMedium: _dv(t.bodyMedium),
+      bodySmall: _dv(t.bodySmall),
+      labelLarge: _dv(t.labelLarge),
+      labelMedium: _dv(t.labelMedium),
+      labelSmall: _dv(t.labelSmall),
+    );
+
 class AppTheme {
   const AppTheme._();
 
@@ -74,12 +104,21 @@ class AppTheme {
       outline: rule,
     );
 
-    // Latin display + body faces from the brief. Devanagari content uses its
-    // own face, applied at the widget level (see AartiText).
-    final display = GoogleFonts.marcellus();
-    final baseText = GoogleFonts.spectralTextTheme(
-      ThemeData(brightness: brightness).textTheme,
-    ).apply(bodyColor: ink, displayColor: ink);
+    // Latin display + body faces from the brief. Devanagari codepoints in any
+    // of these fall back to Tiro Devanagari Marathi (see [devanagariFallback]).
+    final display = GoogleFonts.marcellus()
+        .copyWith(fontFamilyFallback: devanagariFallback);
+    final baseText = _withDevanagariFallback(
+      GoogleFonts.spectralTextTheme(
+        ThemeData(brightness: brightness).textTheme,
+      ).apply(bodyColor: ink, displayColor: ink),
+    );
+
+    final label = GoogleFonts.commissioner(
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0.4,
+      color: ink,
+    ).copyWith(fontFamilyFallback: devanagariFallback);
 
     return ThemeData(
       useMaterial3: true,
@@ -92,11 +131,7 @@ class AppTheme {
         headlineMedium: display.copyWith(fontSize: 26, color: ink, height: 1.2),
         headlineSmall: display.copyWith(fontSize: 21, color: ink, height: 1.2),
         titleLarge: display.copyWith(fontSize: 19, color: ink),
-        labelLarge: GoogleFonts.commissioner(
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.4,
-          color: ink,
-        ),
+        labelLarge: label,
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: ground,
@@ -112,7 +147,10 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         indicatorColor: accent.withValues(alpha: 0.16),
         labelTextStyle: WidgetStatePropertyAll(
-          GoogleFonts.commissioner(fontSize: 12, fontWeight: FontWeight.w600),
+          GoogleFonts.commissioner(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ).copyWith(fontFamilyFallback: devanagariFallback),
         ),
       ),
       cardTheme: CardThemeData(
@@ -126,7 +164,7 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
-        hintStyle: TextStyle(color: inkSoft),
+        hintStyle: TextStyle(color: inkSoft, fontFamilyFallback: devanagariFallback),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),

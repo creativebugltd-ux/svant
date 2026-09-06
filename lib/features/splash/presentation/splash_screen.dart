@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/brand/svant_brand.dart';
 import '../../../core/brand/svant_pattern.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// The opening screen: a pre-dawn mountain horizon warms at the ridgeline, the
@@ -137,11 +138,14 @@ class _SplashScreenState extends State<SplashScreen>
                           opacity: _tagIn.value * 0.9,
                           child: Text(
                             L.of(context).tagline,
+                            textAlign: TextAlign.center,
                             style: TextStyle(
                               color:
-                                  SvantColors.predawnInk.withValues(alpha: 0.72),
-                              fontSize: 13,
+                                  SvantColors.predawnInk.withValues(alpha: 0.78),
+                              fontSize: 13.5,
                               letterSpacing: 0.7,
+                              height: 1.4,
+                              fontFamilyFallback: devanagariFallback,
                             ),
                           ),
                         ),
@@ -158,8 +162,8 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-const _skyTop = Color(0xFF0A0705);
-const _skyBottom = Color(0xFF1A1109);
+const _skyTop = Color(0xFF090909);
+const _skyBottom = Color(0xFF1B1109);
 
 /// The mark with a soft radial ember behind it.
 class _GlowMark extends StatelessWidget {
@@ -185,28 +189,41 @@ class _GlowMark extends StatelessWidget {
   }
 }
 
-/// A pre-dawn sky over three layered mountain ridges, warming at the horizon.
+/// A Himalayan sunset — a dark sky, a low amber sun-band behind a range of
+/// receding ridges (atmospheric haze lightens the far ones), a few dark cloud
+/// streaks across the glow. Evokes the reference photo without a bitmap.
+///
+/// To use a real photograph instead: add the image at `assets/images/
+/// splash_bg.jpg`, declare `assets/images/` in pubspec.yaml, and replace the
+/// `CustomPaint(painter: _HorizonPainter(...))` in the build with
+/// `Image.asset('assets/images/splash_bg.jpg', fit: BoxFit.cover)`.
+///
 /// [t] runs 0→1: the glow rises and the ridges settle into place.
 class _HorizonPainter extends CustomPainter {
   _HorizonPainter(this.t);
 
   final double t;
 
-  // Ridge profiles as (x, y) fractions of the canvas. Angular, not curved.
-  static const _back = <Offset>[
-    Offset(0.00, 0.66), Offset(0.18, 0.62), Offset(0.34, 0.655),
-    Offset(0.50, 0.60), Offset(0.66, 0.64), Offset(0.82, 0.61),
-    Offset(1.00, 0.64),
+  // Ridge profiles as (x, y) fractions of the canvas — angular, receding.
+  static const _r4 = <Offset>[
+    Offset(0.00, 0.610), Offset(0.20, 0.585), Offset(0.38, 0.605),
+    Offset(0.55, 0.575), Offset(0.72, 0.600), Offset(0.88, 0.582),
+    Offset(1.00, 0.598),
   ];
-  static const _mid = <Offset>[
-    Offset(0.00, 0.745), Offset(0.14, 0.70), Offset(0.30, 0.735),
-    Offset(0.46, 0.665), Offset(0.60, 0.72), Offset(0.78, 0.685),
-    Offset(1.00, 0.73),
+  static const _r3 = <Offset>[
+    Offset(0.00, 0.672), Offset(0.16, 0.632), Offset(0.33, 0.665),
+    Offset(0.48, 0.612), Offset(0.63, 0.652), Offset(0.80, 0.622),
+    Offset(1.00, 0.658),
   ];
-  static const _front = <Offset>[
-    Offset(0.00, 0.83), Offset(0.12, 0.775), Offset(0.26, 0.84),
-    Offset(0.40, 0.755), Offset(0.52, 0.815), Offset(0.64, 0.745),
-    Offset(0.78, 0.805), Offset(0.90, 0.77), Offset(1.00, 0.81),
+  static const _r2 = <Offset>[
+    Offset(0.00, 0.742), Offset(0.13, 0.700), Offset(0.29, 0.735),
+    Offset(0.45, 0.662), Offset(0.60, 0.720), Offset(0.78, 0.686),
+    Offset(1.00, 0.730),
+  ];
+  static const _r1 = <Offset>[
+    Offset(0.00, 0.838), Offset(0.12, 0.782), Offset(0.26, 0.850),
+    Offset(0.40, 0.760), Offset(0.52, 0.822), Offset(0.64, 0.748),
+    Offset(0.78, 0.812), Offset(0.90, 0.775), Offset(1.00, 0.818),
   ];
 
   @override
@@ -215,7 +232,7 @@ class _HorizonPainter extends CustomPainter {
     final h = size.height;
     final rect = Offset.zero & size;
 
-    // Sky.
+    // Night sky cooling to warm haze near the ridgeline.
     canvas.drawRect(
       rect,
       Paint()
@@ -224,40 +241,77 @@ class _HorizonPainter extends CustomPainter {
           end: Alignment.bottomCenter,
           colors: [
             _skyTop,
-            Color(0xFF130D08),
-            Color(0xFF2A1A0A),
-            Color(0xFF4E2E11),
+            Color(0xFF14110F),
+            Color(0xFF23180F),
+            Color(0xFF3E2611),
+            Color(0xFF5A3414),
           ],
-          stops: [0.0, 0.44, 0.72, 0.86],
+          stops: [0.0, 0.36, 0.58, 0.74, 0.9],
         ).createShader(rect),
     );
 
-    // Horizon ember — a warm bloom that rises with t.
-    final glowCenter = Offset(w * 0.5, h * 0.78);
-    canvas.drawRect(
-      rect,
+    // The sun-band: a wide low bloom, a touch right of centre, rising with t.
+    final cx = w * 0.56;
+    final cy = h * (0.80 - 0.03 * t);
+    canvas.save();
+    canvas.translate(cx, cy);
+    canvas.scale(1.0, 0.42);
+    canvas.drawCircle(
+      Offset.zero,
+      w * 0.95,
       Paint()
         ..shader = RadialGradient(
-          center: Alignment(0, (glowCenter.dy / h) * 2 - 1),
-          radius: 0.95,
           colors: [
-            const Color(0xFFF0B662).withValues(alpha: 0.46 * t),
-            const Color(0xFFC5772B).withValues(alpha: 0.16 * t),
-            const Color(0x00000000),
+            const Color(0xFFF7CC86).withValues(alpha: 0.72 * t),
+            const Color(0xFFDD8F3C).withValues(alpha: 0.30 * t),
+            const Color(0x00DD8F3C),
           ],
-          stops: const [0.0, 0.38, 0.8],
-        ).createShader(rect),
+          stops: const [0.0, 0.4, 1.0],
+        ).createShader(Rect.fromCircle(center: Offset.zero, radius: w * 0.95)),
+    );
+    canvas.restore();
+
+    // A brighter core just above the horizon.
+    canvas.drawCircle(
+      Offset(cx, h * 0.79),
+      w * 0.26,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            const Color(0xFFFFE7BE).withValues(alpha: 0.55 * t),
+            const Color(0x00FFE7BE),
+          ],
+        ).createShader(Rect.fromCircle(center: Offset(cx, h * 0.79), radius: w * 0.26))
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 24),
     );
 
-    // Ridges settle upward slightly as they appear.
-    final lift = (1 - t) * h * 0.05;
+    // Dark cloud streaks drifting across the glow.
+    final cloud = Paint()
+      ..color = const Color(0xFF120C08).withValues(alpha: 0.5 * t)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14);
+    for (final c in const [
+      [0.30, 0.60, 0.42, 0.020],
+      [0.66, 0.66, 0.36, 0.016],
+      [0.48, 0.72, 0.30, 0.014],
+    ]) {
+      canvas.save();
+      canvas.translate(w * c[0], h * c[1]);
+      canvas.scale(1.0, c[3] / c[2] * 6);
+      canvas.drawCircle(Offset.zero, w * c[2], cloud);
+      canvas.restore();
+    }
 
-    _ridge(canvas, size, _back, const Color(0xFF1C150D), lift,
-        rim: const Color(0xFF7A4E22), rimAlpha: 0.22 * t);
-    _ridge(canvas, size, _mid, const Color(0xFF130D07), lift * 0.7,
-        rim: const Color(0xFF915E28), rimAlpha: 0.3 * t);
-    _ridge(canvas, size, _front, const Color(0xFF080605), lift * 0.4,
-        rim: const Color(0xFFB0742A), rimAlpha: 0.4 * t);
+    // Ridges settle upward slightly as they appear. Far ridges are hazier —
+    // tinted toward the warm sky and semi-transparent (atmospheric perspective).
+    final lift = (1 - t) * h * 0.045;
+    _ridge(canvas, size, _r4, const Color(0xFF3A2A1C).withValues(alpha: 0.72),
+        lift);
+    _ridge(canvas, size, _r3, const Color(0xFF281C12).withValues(alpha: 0.86),
+        lift * 0.8);
+    _ridge(canvas, size, _r2, const Color(0xFF160F0A), lift * 0.55,
+        rim: const Color(0xFF9A6428), rimAlpha: 0.32 * t);
+    _ridge(canvas, size, _r1, const Color(0xFF070505), lift * 0.3,
+        rim: const Color(0xFFB0742A), rimAlpha: 0.42 * t);
   }
 
   void _ridge(
@@ -266,8 +320,8 @@ class _HorizonPainter extends CustomPainter {
     List<Offset> profile,
     Color fill,
     double lift, {
-    required Color rim,
-    required double rimAlpha,
+    Color? rim,
+    double rimAlpha = 0,
   }) {
     final w = size.width;
     final h = size.height;
@@ -281,7 +335,7 @@ class _HorizonPainter extends CustomPainter {
       ..close();
     canvas.drawPath(path, Paint()..color = fill);
 
-    if (rimAlpha > 0.01) {
+    if (rim != null && rimAlpha > 0.01) {
       final rimPath = Path()..moveTo(0, profile.first.dy * h - lift);
       for (final p in profile.skip(1)) {
         rimPath.lineTo(p.dx * w, p.dy * h - lift);
