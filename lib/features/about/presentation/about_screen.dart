@@ -9,8 +9,8 @@ import '../../../core/l10n/locale_controller.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
-/// About Svānt — the name, why it was made, how to reach us, a feedback box,
-/// and the language switch.
+/// About Svānt — the name, why it exists, what is coming, a feedback box,
+/// and the language switch. Header is the wordmark alone: no line under it.
 class AboutScreen extends ConsumerStatefulWidget {
   const AboutScreen({super.key});
 
@@ -88,18 +88,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                   fontSize: 32,
                 ),
               ),
-              const SizedBox(height: 12),
-              Center(
-                child: Text(
-                  l.nameGloss,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: ink.withValues(alpha: 0.6),
-                    letterSpacing: 0.4,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 22),
               Center(
                 child: Wrap(
                   spacing: 8,
@@ -129,57 +118,42 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('स्वान्त्',
+                    Text(l.nameHead,
                         style: devanagariStyle(color: ink, fontSize: 32)),
                     const SizedBox(height: 12),
                     _Body(l.name1),
                     _Body(l.name2),
-                    _Body(l.name3),
                     const SizedBox(height: 6),
-                    _Turn(lines: [l.name4, l.nameTurn1, l.nameTurn2]),
+                    _Turn(lines: [l.nameTurn1, l.nameTurn2]),
                   ],
                 ),
               ),
 
-              // ---- Why we made it ----
+              // ---- Why it exists ----
               _Section(
                 title: l.secWhy,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _Body(l.why1),
-                    _Body(l.why2),
-                    _Body(l.why3),
-                    _Body(l.why4),
+                    _Verse(l.why1),
+                    _Verse(l.why2),
+                    _Verse(l.why3),
+                    _Verse(l.why4),
                     const SizedBox(height: 4),
-                    Text(
-                      l.whyNoNoise,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: ink,
-                        height: 1.5,
-                      ),
-                    ),
-                    Text(
-                      l.whyNothingBetween,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: ink,
-                        height: 1.5,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    _Body(l.why6),
+                    _Body(l.why5),
                   ],
                 ),
               ),
 
-              // ---- Write to us ----
+              // ---- What's coming ----
               _Section(
-                title: l.secWrite,
+                title: l.secComing,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _Body(l.writeIntro),
-                    const SizedBox(height: 4),
+                    _Body(l.coming1),
+                    _Body(l.coming2),
+                    const SizedBox(height: 2),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: TextButton.icon(
@@ -188,20 +162,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                         label: const Text(_contactEmail),
                       ),
                     ),
-                  ],
-                ),
-              ),
-
-              // ---- Help it grow ----
-              _Section(
-                title: l.secGrow,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _Body(l.growQuestion),
-                    _Lines([l.grow1, l.grow2, l.grow3]),
-                    _Body(l.growClose),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 8),
                     TextField(
                       controller: _feedback,
                       minLines: 3,
@@ -251,7 +212,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
   }
 }
 
-/// The reframe: a short emphasised line, then two lines that pivot inward.
+/// The reframe: a short emphasised line, then the lines that pivot inward.
 class _Turn extends StatelessWidget {
   const _Turn({required this.lines});
 
@@ -340,20 +301,19 @@ class _Body extends StatelessWidget {
   }
 }
 
-/// A tight stack of short lines.
-class _Lines extends StatelessWidget {
-  const _Lines(this.lines);
+/// A free-verse stanza: line breaks preserved, a little tighter than prose.
+class _Verse extends StatelessWidget {
+  const _Verse(this.text);
 
-  final List<String> lines;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.55);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [for (final line in lines) Text(line, style: style)],
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5),
       ),
     );
   }

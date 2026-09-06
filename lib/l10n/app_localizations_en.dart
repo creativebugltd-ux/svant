@@ -13,8 +13,7 @@ class LEn extends L {
   String get appName => 'Svānt';
 
   @override
-  String get tagline =>
-      'a daily journey back to your own inner light, with Svānt';
+  String get tagline => 'The light you tend within.';
 
   @override
   String get navLibrary => 'Library';
@@ -59,87 +58,64 @@ class LEn extends L {
   String get langMarathi => 'मराठी';
 
   @override
-  String get nameGloss => 'one\'s own inner heart';
-
-  @override
   String get secName => 'The name';
 
   @override
-  String get secWhy => 'Why we made it';
-
-  @override
-  String get secWrite => 'Write to us';
-
-  @override
-  String get secGrow => 'Help it grow';
+  String get nameHead => 'स्वान्त';
 
   @override
   String get name1 =>
-      'svānta — from sva, \'one\'s own\', and anta, \'the innermost\'.';
+      'Svānt joins sva (स्व) — “one’s own” — and anta (अन्त) — “the innermost”: the most sacred part of our inner self. It is a word that speaks straight to the core within, to the most peaceful part of who we are.';
 
   @override
-  String get name2 => 'The part of you that is only yours.';
+  String get name2 =>
+      'There is a beautiful mention of it at the opening of Tulsidas’s Rāmcaritmānas: he says he tells the divine story of Lord Rama for svāntaḥ sukhāya (स्वान्तः सुखाय) — for the joy of his own inner self.';
 
   @override
-  String get name3 =>
-      'Tulsidas opens the Rāmcaritmānas by saying he tells the whole story svāntaḥ sukhāya — for the joy of his own heart. Not to teach. Not to be heard. For the quiet pleasure of holding it close.';
+  String get nameTurn1 => 'This is the heart of Svānt.';
 
   @override
-  String get name4 => 'That is the whole idea.';
+  String get nameTurn2 =>
+      'The joy of the inner self is not always found by seeking outside. Sometimes it comes by turning within.';
 
   @override
-  String get nameTurn1 => 'Practice doesn\'t always begin by reaching outward.';
-
-  @override
-  String get nameTurn2 => 'Sometimes it begins by turning in.';
+  String get secWhy => 'Why it exists';
 
   @override
   String get why1 =>
-      'Every evening, a flame is lifted and circled before the divine — the aarti, an offering of light. The gesture says something simple: the light you carry outward is the light you keep within.';
+      'Some things we do not learn.\nThey are already rooted somewhere within us —\ncarried in the traditions and values we keep.';
 
   @override
   String get why2 =>
-      'Somewhere along the way, the words got harder to reach. Scattered across books, half-remembered, buried under pop-ups and paywalls and things asking for your attention.';
+      'The aarti heard at home every morning.\nA śloka learnt by heart as a child.\nA tale from the Puranas, told by your grandmother in the shrine room.\nA mantra or a chant that returns on its own when a festival comes around.';
 
   @override
-  String get why3 => 'Svānt is a place to put them back within reach.';
+  String get why3 =>
+      'Time moves on. Life grows hurried.\nAnd slowly these things drift away.';
 
   @override
   String get why4 =>
-      'The aartis, stotras and mantras of the tradition — with their meanings, their sound, the stories behind them — set to the turning of the festival year.';
+      'They do not disappear —\nit just becomes a little harder, in everyday life, to reach them.';
 
   @override
-  String get whyNoNoise => 'No noise.';
+  String get why5 =>
+      'Svānt is an attempt to bring yourself back to those traditions and values. To keep the aartis, stotras and mantras of the tradition — with their meaning, their context and the stories behind them — simply within reach. That is the whole intent.';
 
   @override
-  String get whyNothingBetween => 'Nothing between you and the prayer.';
+  String get secComing => 'What’s coming';
 
   @override
-  String get why6 => 'Just the words, and the practice of returning to them.';
+  String get coming1 =>
+      'Svānt is still new, and growing slowly. New texts, deeper meaning and commentary, rites and observances, recitations you can simply listen to, and much more — all of it is on the way.';
 
   @override
-  String get writeIntro =>
-      'A line that\'s wrong. A question. An idea. Something you think we should know.';
+  String get coming2 =>
+      'If something is missing, unclear, or wrong — please tell us. We read every message you send.';
 
   @override
   String contactFallback(String email) {
     return 'Write to us at $email';
   }
-
-  @override
-  String get growQuestion => 'What\'s missing?';
-
-  @override
-  String get grow1 => 'A text you keep looking for.';
-
-  @override
-  String get grow2 => 'A word that isn\'t clear.';
-
-  @override
-  String get grow3 => 'Something that would make the practice easier to keep.';
-
-  @override
-  String get growClose => 'Tell us — we read everything.';
 
   @override
   String get feedbackHint => 'Your message…';
@@ -148,11 +124,22 @@ class LEn extends L {
   String get sendButton => 'Send';
 
   @override
-  String get feedbackThanks => 'Thank you — we read everything.';
+  String get feedbackThanks => 'Thank you — we read every message.';
 
   @override
-  String get closingLine => 'Svānt — the light you tend.';
+  String get closingLine => 'The light you tend within.';
 
   @override
   String get appVersion => 'Svānt · v1.0.0';
+
+  @override
+  String panchangMonthPaksha(String month, String paksha) {
+    return '$month, $paksha';
+  }
+
+  @override
+  String get pakshaShukla => 'Shukla paksha';
+
+  @override
+  String get pakshaKrishna => 'Krishna paksha';
 }

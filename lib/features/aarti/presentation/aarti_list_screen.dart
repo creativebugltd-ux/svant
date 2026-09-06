@@ -6,6 +6,7 @@ import '../../../core/brand/svant_brand.dart';
 import '../../../core/brand/svant_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../panchang/presentation/panchang_stripe.dart';
 import '../application/aarti_providers.dart';
 import '../domain/aarti.dart';
 
@@ -36,52 +37,62 @@ class AartiListScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: listAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text('${l.libraryLoadError}\n$e',
-                textAlign: TextAlign.center),
-          ),
-        ),
-        data: (_) {
-          final results = ref.watch(filteredAartiListProvider);
-          return Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: TextField(
-                  onChanged: (v) =>
-                      ref.read(aartiQueryProvider.notifier).state = v,
-                  textInputAction: TextInputAction.search,
-                  decoration: InputDecoration(
-                    hintText: l.searchHint,
-                    prefixIcon: const Padding(
-                      padding: EdgeInsets.all(12),
-                      child: SvantIcon(SvantIconData.search, size: 20),
-                    ),
-                    prefixIconConstraints:
-                        const BoxConstraints(minWidth: 44, minHeight: 44),
-                  ),
+      body: Column(
+        children: [
+          const PanchangStripe(),
+          Expanded(
+            child: listAsync.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text('${l.libraryLoadError}\n$e',
+                      textAlign: TextAlign.center),
                 ),
               ),
-              Expanded(
-                child: results.isEmpty
-                    ? Center(
-                        child: Text(l.noMatches,
-                            style: theme.textTheme.bodyMedium),
-                      )
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                        itemCount: results.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 10),
-                        itemBuilder: (context, i) => _AartiCard(aarti: results[i]),
+              data: (_) {
+                final results = ref.watch(filteredAartiListProvider);
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                      child: TextField(
+                        onChanged: (v) =>
+                            ref.read(aartiQueryProvider.notifier).state = v,
+                        textInputAction: TextInputAction.search,
+                        decoration: InputDecoration(
+                          hintText: l.searchHint,
+                          prefixIcon: const Padding(
+                            padding: EdgeInsets.all(12),
+                            child: SvantIcon(SvantIconData.search, size: 20),
+                          ),
+                          prefixIconConstraints: const BoxConstraints(
+                              minWidth: 44, minHeight: 44),
+                        ),
                       ),
-              ),
-            ],
-          );
-        },
+                    ),
+                    Expanded(
+                      child: results.isEmpty
+                          ? Center(
+                              child: Text(l.noMatches,
+                                  style: theme.textTheme.bodyMedium),
+                            )
+                          : ListView.separated(
+                              padding:
+                                  const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                              itemCount: results.length,
+                              separatorBuilder: (_, _) =>
+                                  const SizedBox(height: 10),
+                              itemBuilder: (context, i) =>
+                                  _AartiCard(aarti: results[i]),
+                            ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

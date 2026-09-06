@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "appName": "Svānt",
-  "tagline": "a daily journey back to your own inner light, with Svānt",
+  "tagline": "The light you tend within.",
 
   "navLibrary": "Library",
   "navFavourites": "Favourites",
@@ -22,43 +22,42 @@
   "langEnglish": "English",
   "langMarathi": "मराठी",
 
-  "nameGloss": "one's own inner heart",
-
   "secName": "The name",
-  "secWhy": "Why we made it",
-  "secWrite": "Write to us",
-  "secGrow": "Help it grow",
+  "nameHead": "स्वान्त",
+  "name1": "Svānt joins sva (स्व) — “one’s own” — and anta (अन्त) — “the innermost”: the most sacred part of our inner self. It is a word that speaks straight to the core within, to the most peaceful part of who we are.",
+  "name2": "There is a beautiful mention of it at the opening of Tulsidas’s Rāmcaritmānas: he says he tells the divine story of Lord Rama for svāntaḥ sukhāya (स्वान्तः सुखाय) — for the joy of his own inner self.",
+  "nameTurn1": "This is the heart of Svānt.",
+  "nameTurn2": "The joy of the inner self is not always found by seeking outside. Sometimes it comes by turning within.",
 
-  "name1": "svānta — from sva, 'one's own', and anta, 'the innermost'.",
-  "name2": "The part of you that is only yours.",
-  "name3": "Tulsidas opens the Rāmcaritmānas by saying he tells the whole story svāntaḥ sukhāya — for the joy of his own heart. Not to teach. Not to be heard. For the quiet pleasure of holding it close.",
-  "name4": "That is the whole idea.",
-  "nameTurn1": "Practice doesn't always begin by reaching outward.",
-  "nameTurn2": "Sometimes it begins by turning in.",
+  "secWhy": "Why it exists",
+  "why1": "Some things we do not learn.\nThey are already rooted somewhere within us —\ncarried in the traditions and values we keep.",
+  "why2": "The aarti heard at home every morning.\nA śloka learnt by heart as a child.\nA tale from the Puranas, told by your grandmother in the shrine room.\nA mantra or a chant that returns on its own when a festival comes around.",
+  "why3": "Time moves on. Life grows hurried.\nAnd slowly these things drift away.",
+  "why4": "They do not disappear —\nit just becomes a little harder, in everyday life, to reach them.",
+  "why5": "Svānt is an attempt to bring yourself back to those traditions and values. To keep the aartis, stotras and mantras of the tradition — with their meaning, their context and the stories behind them — simply within reach. That is the whole intent.",
 
-  "why1": "Every evening, a flame is lifted and circled before the divine — the aarti, an offering of light. The gesture says something simple: the light you carry outward is the light you keep within.",
-  "why2": "Somewhere along the way, the words got harder to reach. Scattered across books, half-remembered, buried under pop-ups and paywalls and things asking for your attention.",
-  "why3": "Svānt is a place to put them back within reach.",
-  "why4": "The aartis, stotras and mantras of the tradition — with their meanings, their sound, the stories behind them — set to the turning of the festival year.",
-  "whyNoNoise": "No noise.",
-  "whyNothingBetween": "Nothing between you and the prayer.",
-  "why6": "Just the words, and the practice of returning to them.",
+  "secComing": "What’s coming",
+  "coming1": "Svānt is still new, and growing slowly. New texts, deeper meaning and commentary, rites and observances, recitations you can simply listen to, and much more — all of it is on the way.",
+  "coming2": "If something is missing, unclear, or wrong — please tell us. We read every message you send.",
 
-  "writeIntro": "A line that's wrong. A question. An idea. Something you think we should know.",
   "contactFallback": "Write to us at {email}",
   "@contactFallback": {
     "placeholders": { "email": { "type": "String" } }
   },
-
-  "growQuestion": "What's missing?",
-  "grow1": "A text you keep looking for.",
-  "grow2": "A word that isn't clear.",
-  "grow3": "Something that would make the practice easier to keep.",
-  "growClose": "Tell us — we read everything.",
   "feedbackHint": "Your message…",
   "sendButton": "Send",
-  "feedbackThanks": "Thank you — we read everything.",
+  "feedbackThanks": "Thank you — we read every message.",
 
-  "closingLine": "Svānt — the light you tend.",
-  "appVersion": "Svānt · v1.0.0"
+  "closingLine": "The light you tend within.",
+  "appVersion": "Svānt · v1.0.0",
+
+  "panchangMonthPaksha": "{month}, {paksha}",
+  "@panchangMonthPaksha": {
+    "placeholders": {
+      "month": { "type": "String" },
+      "paksha": { "type": "String" }
+    }
+  },
+  "pakshaShukla": "Shukla paksha",
+  "pakshaKrishna": "Krishna paksha"
 }

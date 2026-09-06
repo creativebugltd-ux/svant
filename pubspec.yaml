@@ -32,3 +32,4 @@ flutter:
 
   assets:
     - assets/data/aartis.json
+    - assets/data/panchang.json
