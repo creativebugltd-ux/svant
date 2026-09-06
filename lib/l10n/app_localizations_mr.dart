@@ -113,8 +113,8 @@ class LMr extends L {
       'काही राहून गेलं असेल, अस्पष्ट वाटलं असेल, किंवा कुठे चुकलं असेल — जरूर कळवा. आम्ही आपला प्रत्येक अभिप्राय वाचतो.';
 
   @override
-  String contactFallback(String email) {
-    return 'आम्हाला $email वर लिहा';
+  String contactCopied(String email) {
+    return 'मेल अ‍ॅप उघडलं नाही — पत्ता कॉपी केला: $email';
   }
 
   @override
@@ -124,7 +124,7 @@ class LMr extends L {
   String get sendButton => 'पाठवा';
 
   @override
-  String get feedbackThanks => 'धन्यवाद — आम्ही आपला प्रत्येक अभिप्राय वाचतो.';
+  String get feedbackThanks => 'तुमचं मेल अ‍ॅप उघडत आहे…';
 
   @override
   String get closingLine => 'अंतरी जपलेला प्रकाश.';

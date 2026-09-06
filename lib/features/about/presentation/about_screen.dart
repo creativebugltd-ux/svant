@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -28,7 +29,9 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
     super.dispose();
   }
 
-  Future<void> _mail({String subject = 'svānt', String body = ''}) async {
+  /// Opens the phone's mail app on a pre-filled draft to [_contactEmail].
+  /// Returns false if no mail app could be opened.
+  Future<bool> _launchMail({String subject = 'svānt', String body = ''}) async {
     final uri = Uri(
       scheme: 'mailto',
       path: _contactEmail,
@@ -36,11 +39,10 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
         {'subject': subject, if (body.isNotEmpty) 'body': body},
       ),
     );
-    final ok = await launchUrl(uri);
-    if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(L.of(context).contactFallback(_contactEmail))),
-      );
+    try {
+      return await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      return false;
     }
   }
 
@@ -49,16 +51,33 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
           '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}')
       .join('&');
 
+  void _copyAddress() {
+    Clipboard.setData(const ClipboardData(text: _contactEmail));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(L.of(context).contactCopied(_contactEmail))),
+    );
+  }
+
+  Future<void> _openMail() async {
+    if (!await _launchMail()) _copyAddress();
+  }
+
   Future<void> _sendFeedback() async {
     final text = _feedback.text.trim();
     if (text.isEmpty) return;
-    await _mail(subject: 'svānt — a suggestion', body: text);
-    if (mounted) {
+    final opened =
+        await _launchMail(subject: 'svānt — a suggestion', body: text);
+    if (!mounted) return;
+    if (opened) {
       _feedback.clear();
       FocusScope.of(context).unfocus();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(L.of(context).feedbackThanks)),
       );
+    } else {
+      // Keep the text so nothing is lost; hand them the address instead.
+      _copyAddress();
     }
   }
 
@@ -157,7 +176,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: TextButton.icon(
-                        onPressed: () => _mail(),
+                        onPressed: _openMail,
                         icon: const SvantIcon(SvantIconData.mail, size: 18),
                         label: const Text(_contactEmail),
                       ),

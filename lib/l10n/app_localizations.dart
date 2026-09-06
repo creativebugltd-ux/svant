@@ -283,11 +283,11 @@ abstract class L {
   /// **'If something is missing, unclear, or wrong — please tell us. We read every message you send.'**
   String get coming2;
 
-  /// No description provided for @contactFallback.
+  /// No description provided for @contactCopied.
   ///
   /// In en, this message translates to:
-  /// **'Write to us at {email}'**
-  String contactFallback(String email);
+  /// **'No mail app opened — address copied: {email}'**
+  String contactCopied(String email);
 
   /// No description provided for @feedbackHint.
   ///
@@ -304,7 +304,7 @@ abstract class L {
   /// No description provided for @feedbackThanks.
   ///
   /// In en, this message translates to:
-  /// **'Thank you — we read every message.'**
+  /// **'Opening your mail app…'**
   String get feedbackThanks;
 
   /// No description provided for @closingLine.

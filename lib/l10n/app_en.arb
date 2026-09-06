@@ -40,13 +40,13 @@
   "coming1": "svānt is still new, and growing slowly. New texts, deeper meaning and commentary, rites and observances, recitations you can simply listen to, and much more — all of it is on the way.",
   "coming2": "If something is missing, unclear, or wrong — please tell us. We read every message you send.",
 
-  "contactFallback": "Write to us at {email}",
-  "@contactFallback": {
+  "contactCopied": "No mail app opened — address copied: {email}",
+  "@contactCopied": {
     "placeholders": { "email": { "type": "String" } }
   },
   "feedbackHint": "Your message…",
   "sendButton": "Send",
-  "feedbackThanks": "Thank you — we read every message.",
+  "feedbackThanks": "Opening your mail app…",
 
   "closingLine": "The light you tend within.",
   "appVersion": "svānt · v1.0.0"

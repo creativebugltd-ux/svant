@@ -113,8 +113,8 @@ class LEn extends L {
       'If something is missing, unclear, or wrong — please tell us. We read every message you send.';
 
   @override
-  String contactFallback(String email) {
-    return 'Write to us at $email';
+  String contactCopied(String email) {
+    return 'No mail app opened — address copied: $email';
   }
 
   @override
@@ -124,7 +124,7 @@ class LEn extends L {
   String get sendButton => 'Send';
 
   @override
-  String get feedbackThanks => 'Thank you — we read every message.';
+  String get feedbackThanks => 'Opening your mail app…';
 
   @override
   String get closingLine => 'The light you tend within.';
