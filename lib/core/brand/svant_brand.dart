@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Svānt identity system — the mark, the wordmark, the lockups.
 ///
@@ -120,7 +119,8 @@ class SvantWordmark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ink = inkColor ?? Theme.of(context).colorScheme.onSurface;
-    final base = GoogleFonts.marcellus(
+    final base = TextStyle(
+      fontFamily: 'Marcellus',
       fontSize: fontSize,
       letterSpacing: fontSize * 0.03,
       height: 1.0,

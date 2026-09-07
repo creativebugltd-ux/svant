@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Colour and type foundations for Svānt.
 ///
@@ -25,13 +24,17 @@ class AppPalette {
   static const accentDark = Color(0xFFD89A4C);
 }
 
-/// The single Devanagari face for the whole app — Tiro Devanagari Marathi.
-/// Every Latin text style falls back to this for Devanagari codepoints, so
-/// Marathi UI text renders in one hand everywhere (app bars, nav, hints,
-/// section headers, body, the closing line) — matching aarti content.
-final List<String> devanagariFallback = [
-  GoogleFonts.tiroDevanagariMarathi().fontFamily!,
-];
+/// The bundled brand faces (see pubspec `flutter/fonts`).
+const _display = 'Marcellus'; // wordmark / headings
+const _body = 'Spectral'; // reading
+const _ui = 'Commissioner'; // labels / data
+const _devanagari = 'Tiro Devanagari Marathi'; // all Sanskrit / Marathi content
+
+/// The single Devanagari face for the whole app. Every Latin text style falls
+/// back to this for Devanagari codepoints, so Marathi UI text renders in one
+/// hand everywhere (app bars, nav, hints, section headers, body, the closing
+/// line) — matching aarti content.
+const List<String> devanagariFallback = [_devanagari];
 
 TextStyle? _dv(TextStyle? s) =>
     s?.copyWith(fontFamilyFallback: devanagariFallback);
@@ -106,19 +109,23 @@ class AppTheme {
 
     // Latin display + body faces from the brief. Devanagari codepoints in any
     // of these fall back to Tiro Devanagari Marathi (see [devanagariFallback]).
-    final display = GoogleFonts.marcellus()
-        .copyWith(fontFamilyFallback: devanagariFallback);
+    const display = TextStyle(
+      fontFamily: _display,
+      fontFamilyFallback: devanagariFallback,
+    );
     final baseText = _withDevanagariFallback(
-      GoogleFonts.spectralTextTheme(
-        ThemeData(brightness: brightness).textTheme,
-      ).apply(bodyColor: ink, displayColor: ink),
+      ThemeData(brightness: brightness)
+          .textTheme
+          .apply(fontFamily: _body, bodyColor: ink, displayColor: ink),
     );
 
-    final label = GoogleFonts.commissioner(
+    final label = TextStyle(
+      fontFamily: _ui,
+      fontFamilyFallback: devanagariFallback,
       fontWeight: FontWeight.w600,
       letterSpacing: 0.4,
       color: ink,
-    ).copyWith(fontFamilyFallback: devanagariFallback);
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -146,11 +153,13 @@ class AppTheme {
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
         indicatorColor: accent.withValues(alpha: 0.16),
-        labelTextStyle: WidgetStatePropertyAll(
-          GoogleFonts.commissioner(
+        labelTextStyle: const WidgetStatePropertyAll(
+          TextStyle(
+            fontFamily: _ui,
+            fontFamilyFallback: devanagariFallback,
             fontSize: 12,
             fontWeight: FontWeight.w600,
-          ).copyWith(fontFamilyFallback: devanagariFallback),
+          ),
         ),
       ),
       cardTheme: CardThemeData(
@@ -164,7 +173,11 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
-        hintStyle: TextStyle(color: inkSoft, fontFamilyFallback: devanagariFallback),
+        hintStyle: TextStyle(
+          color: inkSoft,
+          fontFamily: _body,
+          fontFamilyFallback: devanagariFallback,
+        ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
@@ -192,7 +205,8 @@ TextStyle devanagariStyle({
   FontWeight weight = FontWeight.w400,
   double height = 1.9,
 }) {
-  return GoogleFonts.tiroDevanagariMarathi(
+  return TextStyle(
+    fontFamily: _devanagari,
     color: color,
     fontSize: fontSize,
     fontWeight: weight,

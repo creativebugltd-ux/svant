@@ -66,6 +66,6 @@ void main() {
       ..physicalSize = const Size(1024, 1024)
       ..devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
-    await _write(tester, 404, 'assets/icons/app_icon_foreground.png');
+    await _write(tester, 512, 'assets/icons/app_icon_foreground.png');
   });
 }
