@@ -1,5 +1,5 @@
 {
-  "_note": "Amanta (Maharashtra) panchang data for the home-screen stripe. Oct/Nov/Dec 2026 verified against real Kalnirnay calendar pages and confirmed by the user (2026-10-06). Found and fixed a 7-day error that had crept into कार्तिक and मार्गशीर्ष month-start dates and propagated forward — पौष/माघ/फाल्गुन/चैत्र/वैशाख 2027 were re-derived by the same -7 day correction for internal consistency but are NOT yet confirmed against an actual Jan 2027 page; replace them once that page is available. 2026 has ADHIK JYESHTHA (leap month, ~16 May – 14 Jun 2026).",
+  "_note": "Amanta (Maharashtra) panchang data for the home-screen stripe. Oct/Nov/Dec 2026 verified against real Kalnirnay calendar pages and confirmed by the user (2026-10-06). Jan-May 2027 month-start dates are from the '2027 Drik Panchang Hindu Calendar v1.0.4' PDF (Mumbai, Amanta), cross-checked against the Feb 6 2027 solar eclipse (always on Amavasya) and the explicit Gudi Padwa/Ugadi label on Apr 7 2027 — the user prefers Kalnirnay/Mahalaxmi Dinadarshika as the more trusted regional source, so re-verify these five against one of those once available; replace if they conflict. 2026 has ADHIK JYESHTHA (leap month, ~16 May – 14 Jun 2026).",
   "_moonriseCity": "मुंबई",
   "_moonriseNote": "moonrise (चंद्रोदय) times for Oct/Nov/Dec 2026 Sankashti Chaturthi are real, read from Kalnirnay. Earlier months are still illustrative placeholders. Format is 24h HH:mm. Leave \"\" to hide the time.",
   "months": [
@@ -15,11 +15,11 @@
     { "start": "2026-10-11", "mr": "आश्विन" },
     { "start": "2026-11-10", "mr": "कार्तिक" },
     { "start": "2026-12-02", "mr": "मार्गशीर्ष" },
-    { "start": "2027-01-01", "mr": "पौष" },
-    { "start": "2027-01-30", "mr": "माघ" },
-    { "start": "2027-03-01", "mr": "फाल्गुन" },
-    { "start": "2027-03-30", "mr": "चैत्र" },
-    { "start": "2027-04-29", "mr": "वैशाख" }
+    { "start": "2027-01-02", "mr": "पौष" },
+    { "start": "2027-02-07", "mr": "माघ" },
+    { "start": "2027-03-09", "mr": "फाल्गुन" },
+    { "start": "2027-04-07", "mr": "चैत्र" },
+    { "start": "2027-05-07", "mr": "वैशाख" }
   ],
   "observances": [
     { "date": "2026-01-06", "mr": "संकष्ट चतुर्थी", "kind": "vrat", "moonrise": "21:38" },
