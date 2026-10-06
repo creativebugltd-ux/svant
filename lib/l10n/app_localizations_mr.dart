@@ -34,6 +34,31 @@ class LMr extends L {
   String get aboutTooltip => 'स्वान्त विषयी';
 
   @override
+  String get catAll => 'सर्व';
+
+  @override
+  String get catAarti => 'आरती';
+
+  @override
+  String get catStotra => 'स्तोत्र';
+
+  @override
+  String get catMantra => 'मंत्र';
+
+  @override
+  String get catChalisa => 'चालीसा';
+
+  @override
+  String get catOther => 'इतर';
+
+  @override
+  String get shareTooltip => 'स्वान्त शेअर करा';
+
+  @override
+  String get shareMessage =>
+      'स्वान्त — परंपरेतल्या आरत्या, स्तोत्रे आणि मंत्र, एका शांत ठिकाणी. अंतरी जपलेला प्रकाश.\nhttps://play.google.com/store/apps/details?id=com.svant.app';
+
+  @override
   String get favouritesEmpty => 'कोणत्याही आरतीवरील हृदय दाबा, ती इथे राहील.';
 
   @override

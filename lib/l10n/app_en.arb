@@ -11,6 +11,16 @@
   "libraryLoadError": "Could not load the library.",
   "aboutTooltip": "About svānt",
 
+  "catAll": "All",
+  "catAarti": "Aarti",
+  "catStotra": "Stotra",
+  "catMantra": "Mantra",
+  "catChalisa": "Chalisa",
+  "catOther": "Other",
+
+  "shareTooltip": "Share svānt",
+  "shareMessage": "svānt — aartis, stotras and mantras of the tradition, gathered in one calm place. The light you tend within.\nhttps://play.google.com/store/apps/details?id=com.svant.app",
+
   "favouritesEmpty": "Tap the heart on any aarti to keep it here.",
 
   "addFavourite": "Add to favourites",

@@ -16,6 +16,7 @@ enum SvantIconData {
   mala, // mantras / japa — a ring of beads
   textSmall,
   textLarge,
+  share, // three linked nodes — refer the app onward
   // brand values
   rooted,
   authentic,
@@ -165,6 +166,16 @@ class _IconPainter extends CustomPainter {
 
       case SvantIconData.textLarge:
         _letterA(canvas, 12, 19.5, 15, line);
+
+      case SvantIconData.share:
+        const a = Offset(18, 6);
+        const b = Offset(7, 12.5);
+        const c = Offset(18, 19);
+        canvas.drawLine(a, b, line);
+        canvas.drawLine(b, c, line);
+        canvas.drawCircle(a, 2.3, fill);
+        canvas.drawCircle(b, 2.3, fill);
+        canvas.drawCircle(c, 2.3, fill);
 
       case SvantIconData.rooted:
         // a bud on a stem, with roots

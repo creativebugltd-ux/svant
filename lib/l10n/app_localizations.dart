@@ -145,6 +145,54 @@ abstract class L {
   /// **'About svānt'**
   String get aboutTooltip;
 
+  /// No description provided for @catAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get catAll;
+
+  /// No description provided for @catAarti.
+  ///
+  /// In en, this message translates to:
+  /// **'Aarti'**
+  String get catAarti;
+
+  /// No description provided for @catStotra.
+  ///
+  /// In en, this message translates to:
+  /// **'Stotra'**
+  String get catStotra;
+
+  /// No description provided for @catMantra.
+  ///
+  /// In en, this message translates to:
+  /// **'Mantra'**
+  String get catMantra;
+
+  /// No description provided for @catChalisa.
+  ///
+  /// In en, this message translates to:
+  /// **'Chalisa'**
+  String get catChalisa;
+
+  /// No description provided for @catOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get catOther;
+
+  /// No description provided for @shareTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share svānt'**
+  String get shareTooltip;
+
+  /// No description provided for @shareMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'svānt — aartis, stotras and mantras of the tradition, gathered in one calm place. The light you tend within.\nhttps://play.google.com/store/apps/details?id=com.svant.app'**
+  String get shareMessage;
+
   /// No description provided for @favouritesEmpty.
   ///
   /// In en, this message translates to:

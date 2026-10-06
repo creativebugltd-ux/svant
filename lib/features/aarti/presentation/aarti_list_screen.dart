@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../core/brand/svant_brand.dart';
 import '../../../core/brand/svant_icons.dart';
@@ -30,6 +31,12 @@ class AartiListScreen extends ConsumerWidget {
           ],
         ),
         actions: [
+          IconButton(
+            onPressed: () =>
+                SharePlus.instance.share(ShareParams(text: l.shareMessage)),
+            icon: const SvantIcon(SvantIconData.share, size: 21),
+            tooltip: l.shareTooltip,
+          ),
           IconButton(
             onPressed: () => context.push('/about'),
             icon: const SvantIcon(SvantIconData.info, size: 22),
@@ -71,6 +78,29 @@ class AartiListScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                      child: SizedBox(
+                        height: 36,
+                        child: ListView(
+                          scrollDirection: Axis.horizontal,
+                          children: [
+                            _CategoryChip(label: l.catAll, value: null),
+                            const SizedBox(width: 8),
+                            _CategoryChip(label: l.catAarti, value: 'aarti'),
+                            const SizedBox(width: 8),
+                            _CategoryChip(label: l.catStotra, value: 'stotra'),
+                            const SizedBox(width: 8),
+                            _CategoryChip(label: l.catMantra, value: 'mantra'),
+                            const SizedBox(width: 8),
+                            _CategoryChip(
+                                label: l.catChalisa, value: 'chalisa'),
+                            const SizedBox(width: 8),
+                            _CategoryChip(label: l.catOther, value: 'other'),
+                          ],
+                        ),
+                      ),
+                    ),
                     Expanded(
                       child: results.isEmpty
                           ? Center(
@@ -94,6 +124,24 @@ class AartiListScreen extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _CategoryChip extends ConsumerWidget {
+  const _CategoryChip({required this.label, required this.value});
+
+  final String label;
+  final String? value;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(aartiCategoryProvider) == value;
+    return ChoiceChip(
+      label: Text(label),
+      selected: selected,
+      onSelected: (_) =>
+          ref.read(aartiCategoryProvider.notifier).state = value,
     );
   }
 }

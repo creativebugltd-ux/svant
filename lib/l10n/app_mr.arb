@@ -11,6 +11,16 @@
   "libraryLoadError": "संग्रह उघडता आला नाही.",
   "aboutTooltip": "स्वान्त विषयी",
 
+  "catAll": "सर्व",
+  "catAarti": "आरती",
+  "catStotra": "स्तोत्र",
+  "catMantra": "मंत्र",
+  "catChalisa": "चालीसा",
+  "catOther": "इतर",
+
+  "shareTooltip": "स्वान्त शेअर करा",
+  "shareMessage": "स्वान्त — परंपरेतल्या आरत्या, स्तोत्रे आणि मंत्र, एका शांत ठिकाणी. अंतरी जपलेला प्रकाश.\nhttps://play.google.com/store/apps/details?id=com.svant.app",
+
   "favouritesEmpty": "कोणत्याही आरतीवरील हृदय दाबा, ती इथे राहील.",
 
   "addFavourite": "आवडत्यांमध्ये जोडा",

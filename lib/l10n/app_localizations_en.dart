@@ -34,6 +34,31 @@ class LEn extends L {
   String get aboutTooltip => 'About svānt';
 
   @override
+  String get catAll => 'All';
+
+  @override
+  String get catAarti => 'Aarti';
+
+  @override
+  String get catStotra => 'Stotra';
+
+  @override
+  String get catMantra => 'Mantra';
+
+  @override
+  String get catChalisa => 'Chalisa';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String get shareTooltip => 'Share svānt';
+
+  @override
+  String get shareMessage =>
+      'svānt — aartis, stotras and mantras of the tradition, gathered in one calm place. The light you tend within.\nhttps://play.google.com/store/apps/details?id=com.svant.app';
+
+  @override
   String get favouritesEmpty => 'Tap the heart on any aarti to keep it here.';
 
   @override
