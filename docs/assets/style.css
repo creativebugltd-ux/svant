@@ -1,0 +1,133 @@
+:root {
+  --parchment: #F5EAD6;
+  --parchment-deep: #EFDFC2;
+  --ink: #3B2A1A;
+  --ink-soft: #6B5840;
+  --gold: #C89B4D;
+  --gold-deep: #A87B2E;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.devanagari {
+  font-family: "Tiro Devanagari Marathi", "Noto Sans Devanagari", "Segoe UI", sans-serif;
+}
+
+.site-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--parchment-deep);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--gold-deep);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.breadcrumb a { color: var(--ink-soft); }
+
+h1 {
+  font-size: 2rem;
+  margin: 8px 0 4px;
+  color: var(--ink);
+}
+
+h2 {
+  color: var(--gold-deep);
+  border-bottom: 1px solid var(--parchment-deep);
+  padding-bottom: 6px;
+  margin-top: 36px;
+}
+
+.meta {
+  color: var(--ink-soft);
+  margin-top: 0;
+  font-size: 0.95rem;
+}
+
+.install-cta {
+  margin: 20px 0;
+}
+.install-cta a {
+  display: inline-block;
+  background: var(--gold-deep);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.install-cta-bottom { margin-top: 32px; }
+
+.verses {
+  background: #fff;
+  border: 1px solid var(--parchment-deep);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-top: 24px;
+}
+.verses p {
+  margin: 0 0 20px;
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+.verses p:last-child { margin-bottom: 0; }
+
+.provenance {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-top: 16px;
+}
+
+.entry-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.entry-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--parchment-deep);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.entry-list a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+.entry-list a:hover { color: var(--gold-deep); }
+.deity-tag {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 24px 20px 40px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.site-footer a { color: var(--gold-deep); }

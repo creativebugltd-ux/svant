@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://svant.pages.dev/sitemap.xml
