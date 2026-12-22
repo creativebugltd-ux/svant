@@ -88,8 +88,8 @@ PAGE_TEMPLATE = """<!doctype html>
 <title>{title_tag}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{canonical}">
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title_tag}">
 <meta property="og:description" content="{description}">
@@ -99,10 +99,10 @@ PAGE_TEMPLATE = """<!doctype html>
 </head>
 <body>
 <header class="site-header">
-  <a href="../index.html" class="brand">svānt · स्वान्त</a>
+  <a href="/" class="brand">svānt · स्वान्त</a>
 </header>
 <main class="content">
-  <p class="breadcrumb"><a href="../index.html">सर्व संग्रह</a> / {category_label}</p>
+  <p class="breadcrumb"><a href="/">सर्व संग्रह</a> / {category_label}</p>
   <h1 class="devanagari">{title}</h1>
   <p class="meta">{deity} · {category_label}</p>
   <div class="install-cta">
@@ -117,7 +117,7 @@ PAGE_TEMPLATE = """<!doctype html>
   <p class="provenance">पारंपरिक, प्रकाशित स्रोतांवरून जतन केलेला मजकूर — मूळ पाठाशी जुळवून घेतलेला.</p>
 </main>
 <footer class="site-footer">
-  <p>svānt — अंतरी जपलेला प्रकाश. <a href="../index.html">संपूर्ण संग्रह पाहा</a></p>
+  <p>svānt — अंतरी जपलेला प्रकाश. <a href="/">संपूर्ण संग्रह पाहा</a></p>
 </footer>
 </body>
 </html>
@@ -131,8 +131,8 @@ INDEX_TEMPLATE = """<!doctype html>
 <title>svānt — आरती, स्तोत्रे आणि मंत्र संग्रह</title>
 <meta name="description" content="श्री गणेश, शंकर, खंडोबा, शंकर महाराज आणि इतर अनेक देवतांच्या आरत्या, स्तोत्रे आणि मंत्र — एका ठिकाणी, संपूर्ण आणि अचूक मजकुरासह.">
 <link rel="canonical" href="{base_url}/">
-<link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="svānt — आरती, स्तोत्रे आणि मंत्र संग्रह">
 <meta property="og:description" content="परंपरेतल्या आरत्या, स्तोत्रे आणि मंत्र, एका शांत ठिकाणी.">
@@ -187,7 +187,7 @@ def main():
         for e in items:
             slug = slugs[e["id"]]
             lis.append(
-                f'    <li><a href="aarti/{slug}.html" class="devanagari">{e["title"]}</a> '
+                f'    <li><a href="/aarti/{slug}" class="devanagari">{e["title"]}</a> '
                 f'<span class="deity-tag">{e["deity"]}</span></li>'
             )
         sections_html_parts.append(
@@ -210,7 +210,7 @@ def main():
     sitemap_urls = [f"  <url><loc>{BASE_URL}/</loc></url>"]
     for e in entries:
         slug = slugs[e["id"]]
-        canonical = f"{BASE_URL}/aarti/{slug}.html"
+        canonical = f"{BASE_URL}/aarti/{slug}"
         label = CATEGORY_LABEL[e["category"]]
         title_tag = f'{e["title"]} — {e["deity"]} {label} Lyrics | svānt'
         description = e["firstLine"]
