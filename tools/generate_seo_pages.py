@@ -21,7 +21,7 @@ DOCS_DIR = os.path.join(ROOT, "docs")
 
 # Update this once the Cloudflare Pages project is live (shows in the
 # Cloudflare dashboard after first deploy, e.g. "https://svant.pages.dev").
-BASE_URL = "https://svant.pages.dev"
+BASE_URL = "https://svant.creativebugltd.workers.dev"
 PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.svant.app"
 
 CATEGORY_LABEL = {
