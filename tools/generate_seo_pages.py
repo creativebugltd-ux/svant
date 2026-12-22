@@ -24,6 +24,12 @@ DOCS_DIR = os.path.join(ROOT, "docs")
 BASE_URL = "https://svant.creativebugltd.workers.dev"
 PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.svant.app"
 
+# Google Search Console ownership verification (HTML tag method).
+SITE_VERIFICATION = (
+    '<meta name="google-site-verification" '
+    'content="euHF9fmyOnCgABR44lwrJV7PgEX7X1ysEhDs0zzYwoM" />'
+)
+
 # Same four faces the app itself bundles (see pubspec.yaml) — loaded from
 # Google Fonts here instead of self-hosting, so the site reads as the same
 # brand rather than a generic fallback.
@@ -99,6 +105,7 @@ PAGE_TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title_tag}</title>
 <meta name="description" content="{description}">
+{site_verification}
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/assets/favicon.png">
 {google_fonts}
@@ -143,6 +150,7 @@ INDEX_TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>svānt — आरती, स्तोत्रे आणि मंत्र संग्रह</title>
 <meta name="description" content="श्री गणेश, शंकर, खंडोबा, शंकर महाराज आणि इतर अनेक देवतांच्या आरत्या, स्तोत्रे आणि मंत्र — एका ठिकाणी, संपूर्ण आणि अचूक मजकुरासह.">
+{site_verification}
 <link rel="canonical" href="{base_url}/">
 <link rel="icon" href="/assets/favicon.png">
 {google_fonts}
@@ -220,6 +228,7 @@ def main():
                 play_store_url=PLAY_STORE_URL,
                 sections_html=sections_html,
                 google_fonts=GOOGLE_FONTS_LINK,
+                site_verification=SITE_VERIFICATION,
             )
         )
 
@@ -248,6 +257,7 @@ def main():
             play_store_url=PLAY_STORE_URL,
             verses_html=verses_to_html(e["text"]),
             google_fonts=GOOGLE_FONTS_LINK,
+            site_verification=SITE_VERIFICATION,
         )
         with io.open(
             os.path.join(aarti_dir, f"{slug}.html"), "w", encoding="utf-8"
