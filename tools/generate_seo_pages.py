@@ -24,6 +24,18 @@ DOCS_DIR = os.path.join(ROOT, "docs")
 BASE_URL = "https://svant.creativebugltd.workers.dev"
 PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.svant.app"
 
+# Same four faces the app itself bundles (see pubspec.yaml) — loaded from
+# Google Fonts here instead of self-hosting, so the site reads as the same
+# brand rather than a generic fallback.
+GOOGLE_FONTS_LINK = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    '<link href="https://fonts.googleapis.com/css2?family=Marcellus'
+    "&family=Spectral:ital,wght@0,400;0,500;0,600;1,400"
+    "&family=Commissioner:wght@400;600"
+    '&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">'
+)
+
 CATEGORY_LABEL = {
     "aarti": "Aarti",
     "stotra": "Stotra",
@@ -89,6 +101,7 @@ PAGE_TEMPLATE = """<!doctype html>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/assets/favicon.png">
+{google_fonts}
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title_tag}">
@@ -104,15 +117,15 @@ PAGE_TEMPLATE = """<!doctype html>
 <main class="content">
   <p class="breadcrumb"><a href="/">सर्व संग्रह</a> / {category_label}</p>
   <h1 class="devanagari">{title}</h1>
-  <p class="meta">{deity} · {category_label}</p>
+  {deity_pill}
   <div class="install-cta">
-    <a href="{play_store_url}">svānt अ‍ॅपमध्ये उघडा — आरती, स्तोत्रे आणि मंत्रांचा संपूर्ण संग्रह</a>
+    <a href="{play_store_url}" class="ui-label">svānt अ‍ॅपमध्ये उघडा — आरती, स्तोत्रे आणि मंत्रांचा संपूर्ण संग्रह</a>
   </div>
   <article class="devanagari verses">
 {verses_html}
   </article>
   <div class="install-cta install-cta-bottom">
-    <a href="{play_store_url}">svānt डाउनलोड करा</a>
+    <a href="{play_store_url}" class="ui-label">svānt डाउनलोड करा</a>
   </div>
   <p class="provenance">पारंपरिक, प्रकाशित स्रोतांवरून जतन केलेला मजकूर — मूळ पाठाशी जुळवून घेतलेला.</p>
 </main>
@@ -132,6 +145,7 @@ INDEX_TEMPLATE = """<!doctype html>
 <meta name="description" content="श्री गणेश, शंकर, खंडोबा, शंकर महाराज आणि इतर अनेक देवतांच्या आरत्या, स्तोत्रे आणि मंत्र — एका ठिकाणी, संपूर्ण आणि अचूक मजकुरासह.">
 <link rel="canonical" href="{base_url}/">
 <link rel="icon" href="/assets/favicon.png">
+{google_fonts}
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="svānt — आरती, स्तोत्रे आणि मंत्र संग्रह">
@@ -144,10 +158,11 @@ INDEX_TEMPLATE = """<!doctype html>
   <span class="brand">svānt · स्वान्त</span>
 </header>
 <main class="content">
+  <img class="hero" src="/assets/og-image.jpg" alt="svānt" width="1200" height="630">
   <h1 class="devanagari">संपूर्ण संग्रह</h1>
-  <p class="meta">{count} आरत्या, स्तोत्रे आणि मंत्र</p>
+  <p class="breadcrumb ui-label">{count} आरत्या, स्तोत्रे आणि मंत्र</p>
   <div class="install-cta">
-    <a href="{play_store_url}">svānt अ‍ॅप डाउनलोड करा</a>
+    <a href="{play_store_url}" class="ui-label">svānt अ‍ॅप डाउनलोड करा</a>
   </div>
 {sections_html}
 </main>
@@ -204,6 +219,7 @@ def main():
                 count=len(entries),
                 play_store_url=PLAY_STORE_URL,
                 sections_html=sections_html,
+                google_fonts=GOOGLE_FONTS_LINK,
             )
         )
 
@@ -216,6 +232,11 @@ def main():
         description = e["firstLine"]
         if len(description) > 150:
             description = description[:147] + "..."
+        deity_pill = (
+            f'<span class="tag-pill">{e["deity"].upper()} · {label.upper()}</span>'
+            if e["deity"]
+            else f'<span class="tag-pill">{label.upper()}</span>'
+        )
         page = PAGE_TEMPLATE.format(
             title_tag=title_tag,
             description=description,
@@ -223,9 +244,10 @@ def main():
             base_url=BASE_URL,
             category_label=label,
             title=e["title"],
-            deity=e["deity"],
+            deity_pill=deity_pill,
             play_store_url=PLAY_STORE_URL,
             verses_html=verses_to_html(e["text"]),
+            google_fonts=GOOGLE_FONTS_LINK,
         )
         with io.open(
             os.path.join(aarti_dir, f"{slug}.html"), "w", encoding="utf-8"
